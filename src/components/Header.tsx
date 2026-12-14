@@ -38,22 +38,22 @@ export function Header({ onOpenContact }: HeaderProps) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-30 flex items-center justify-between px-6 md:px-7 py-4 text-foreground transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-30 flex items-center justify-between px-5 sm:px-6 md:px-7 py-3.5 text-foreground transition-colors duration-300 ${
         scrolled
-          ? "bg-background/80 backdrop-blur-md border-b border-border/15"
-          : "bg-transparent"
+          ? "bg-white/95 backdrop-blur-md border-b border-border shadow-xs"
+          : "bg-white/85 backdrop-blur-md border-b border-border/60"
       }`}
     >
       <a href="#flow" aria-label="Synthlectual home" className="shrink-0">
         <BrandLogo className="w-32 md:w-40" />
       </a>
 
-      <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-xs tracking-wide">
+      <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-xs font-medium tracking-wide">
         {NAV_LINKS.map((link) => (
           <a
             key={link.href}
             href={link.href}
-            className="opacity-85 hover:opacity-100 transition-opacity"
+            className="text-foreground/80 hover:text-foreground transition-colors"
           >
             {link.label}
           </a>
@@ -61,7 +61,7 @@ export function Header({ onOpenContact }: HeaderProps) {
         <button
           type="button"
           onClick={onOpenContact}
-          className="border border-border/50 px-3.5 py-2 text-xs hover:bg-primary hover:border-primary transition-colors cursor-pointer"
+          className="border border-border bg-white px-4 py-2 text-xs font-medium text-foreground hover:bg-secondary transition-colors cursor-pointer"
         >
           Contact
         </button>
@@ -73,7 +73,7 @@ export function Header({ onOpenContact }: HeaderProps) {
         aria-expanded={mobileOpen}
         aria-controls="mobile-nav-drawer"
         onClick={() => setMobileOpen((prev) => !prev)}
-        className="md:hidden flex size-10 items-center justify-center border border-border/50 bg-background/60 backdrop-blur-sm cursor-pointer"
+        className="md:hidden flex size-10 items-center justify-center border border-border bg-white text-foreground cursor-pointer"
       >
         <Icon icon={mobileOpen ? "lucide:x" : "lucide:menu"} className="size-5" />
       </button>
@@ -81,7 +81,7 @@ export function Header({ onOpenContact }: HeaderProps) {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="md:hidden fixed inset-0 z-40 flex flex-col bg-background/95 backdrop-blur-md px-6 pt-6 pb-10"
+          className="md:hidden fixed inset-0 z-40 flex flex-col bg-white/98 backdrop-blur-md px-6 pt-5 pb-10 text-foreground"
         >
           <div className="flex items-center justify-between">
             <BrandLogo className="w-32" />
@@ -89,18 +89,18 @@ export function Header({ onOpenContact }: HeaderProps) {
               type="button"
               aria-label="Close navigation menu"
               onClick={() => setMobileOpen(false)}
-              className="flex size-10 items-center justify-center border border-border/50 cursor-pointer"
+              className="flex size-10 items-center justify-center border border-border cursor-pointer"
             >
               <Icon icon="lucide:x" className="size-5" />
             </button>
           </div>
-          <nav aria-label="Mobile navigation" className="mt-12 flex flex-col gap-5 text-2xl font-light tracking-tight">
+          <nav aria-label="Mobile navigation" className="mt-10 flex flex-col gap-5 text-2xl font-light tracking-tight">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="border-b border-border/20 pb-3 hover:text-primary transition-colors"
+                className="border-b border-border pb-3 hover:text-primary transition-colors"
               >
                 {link.label}
               </a>
@@ -111,7 +111,7 @@ export function Header({ onOpenContact }: HeaderProps) {
                 setMobileOpen(false);
                 onOpenContact();
               }}
-              className="group mt-4 flex h-14 items-center justify-between bg-primary px-5 text-sm text-primary-foreground cursor-pointer"
+              className="group mt-4 flex h-14 items-center justify-between border border-border bg-white px-5 text-sm font-medium text-foreground shadow-xs cursor-pointer"
             >
               <span>Work with Us</span>
               <LiquidGlassArrow direction="right" size="sm" />

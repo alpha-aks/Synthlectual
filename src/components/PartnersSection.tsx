@@ -56,9 +56,9 @@ function BrickMarqueeRow({
         ) : (
           <div
             key={`${keyPrefix}-${slot.name}-${idx}`}
-            className="flex min-h-[186px] w-[240px] sm:w-[290px] shrink-0 flex-col justify-between bg-muted p-3.5"
+            className="flex min-h-[186px] w-[240px] sm:w-[290px] shrink-0 flex-col justify-between border border-border bg-secondary p-3.5"
           >
-            <span className="flex flex-1 items-center justify-center rounded-sm bg-white/95 p-4">
+            <span className="flex flex-1 items-center justify-center rounded-sm bg-white p-4">
               <img
                 src={slot.logo}
                 alt={slot.name}
@@ -66,7 +66,7 @@ function BrickMarqueeRow({
                 className="max-h-16 max-w-[82%] object-contain"
               />
             </span>
-            <small className="mt-2.5 text-[10px] font-medium uppercase tracking-wide text-primary-foreground">
+            <small className="mt-2.5 text-[10px] font-medium uppercase tracking-wide text-foreground">
               {slot.name}
             </small>
           </div>
@@ -102,11 +102,11 @@ export function PartnersSection() {
     <section
       id="clients"
       aria-labelledby="ptn-h"
-      className="overflow-hidden bg-primary pt-16 pb-28 text-primary-foreground"
+      className="overflow-hidden border-t border-border bg-background pt-16 pb-28 text-foreground"
     >
       <div className="px-6 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.22em] text-primary-foreground/85">
+          <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.22em] text-muted-foreground">
             Trusted Across Pharma &amp; Chemical Industry
           </p>
           <h2
@@ -121,7 +121,7 @@ export function PartnersSection() {
         <button
           type="button"
           onClick={() => setShowAllClients(true)}
-          className="group inline-flex w-fit items-center gap-6 bg-secondary px-5 py-3.5 text-xs text-secondary-foreground hover:bg-background transition-colors cursor-pointer"
+          className="group inline-flex w-fit items-center gap-6 border border-border bg-secondary px-5 py-3.5 text-xs text-foreground hover:bg-background transition-colors cursor-pointer"
         >
           <span>All {allClientNames.length} Clients</span>
           <LiquidGlassArrow direction="right" size="sm" />

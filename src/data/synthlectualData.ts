@@ -1,5 +1,5 @@
 import heroLabImg from "../assets/hero-lab.jpg";
-import synthlectualLogo from "../assets/synthlectual-logo-light.png";
+import synthlectualLogo from "../assets/synthlectual-logo.png";
 
 // Founder & Associates portraits (extracted from Synthlectual Laboratories deck)
 import kadamImg from "../assets/team/shashikant-kadam.jpg";

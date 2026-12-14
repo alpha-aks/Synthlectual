@@ -120,17 +120,17 @@ export function PortfolioSection() {
                 aria-label={`View details for ${service.title}`}
                 className="group w-full text-left cursor-pointer"
               >
-                <div className="relative h-72 overflow-hidden bg-card rounded-sm">
-                  <span className="absolute left-3 top-3 z-20 text-[10px] uppercase tracking-[0.08em] bg-background/85 px-2 py-0.5 backdrop-blur-xs">
+                <div className="relative h-72 overflow-hidden border border-border bg-card rounded-sm">
+                  <span className="absolute left-3 top-3 z-20 border border-border/60 text-[10px] uppercase tracking-[0.08em] bg-white/90 px-2 py-0.5 backdrop-blur-xs text-foreground">
                     {service.category}
                   </span>
                   <img
                     src={service.image}
                     alt={service.title}
                     loading="lazy"
-                    className="size-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-75 group-hover:opacity-95"
+                    className="size-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-95 group-hover:opacity-100"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/25 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-white/75 via-transparent to-transparent" />
                   <LiquidGlassArrow direction="up-right" size="sm" className="absolute right-3 bottom-3 z-20" />
                 </div>
                 <div className="mt-3">

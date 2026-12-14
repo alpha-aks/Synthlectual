@@ -26,7 +26,7 @@ export function FaqSection() {
     <section
       id="faq"
       aria-label="FAQs"
-      className="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-primary px-6 py-28 text-primary-foreground"
+      className="grid grid-cols-1 lg:grid-cols-2 gap-12 border-t border-border bg-secondary/50 px-6 py-28 text-foreground"
     >
       <div>
         <h2
@@ -35,7 +35,7 @@ export function FaqSection() {
         >
           FAQs
         </h2>
-        <p className="mt-4 max-w-[320px] text-sm leading-5">
+        <p className="mt-4 max-w-[320px] text-sm leading-5 text-muted-foreground">
           Answers about Synthlectual Laboratories, regulatory audits, DISH/PESO licensing,
           environmental consulting, and turnkey engineering.
         </p>
@@ -59,10 +59,10 @@ export function FaqSection() {
                   setExpandedFaqIndex(null);
                 }}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                className={`px-4 py-3 text-[9px] uppercase tracking-[0.18em] text-primary-foreground transition-colors cursor-pointer ${
+                className={`px-4 py-3 text-[9px] uppercase tracking-[0.18em] transition-colors cursor-pointer ${
                   isSelected
-                    ? "border border-transparent bg-muted"
-                    : "border border-border/50 hover:bg-secondary/40"
+                    ? "border border-border bg-background text-foreground shadow-xs"
+                    : "border border-border/70 text-muted-foreground hover:bg-background/70 hover:text-foreground"
                 }`}
               >
                 {tab.label}
@@ -75,14 +75,14 @@ export function FaqSection() {
           id={`${baseId}-panel-${activeFaqTab}`}
           role="tabpanel"
           aria-labelledby={`${baseId}-tab-${activeFaqTab}`}
-          className="mt-7 border-t border-border/50"
+          className="mt-7 border-t border-border"
         >
           <div role="list">
             {faqs[activeFaqTab].map((item, idx) => {
               const isOpen = expandedFaqIndex === idx;
               const answerId = `${baseId}-faq-answer-${activeFaqTab}-${idx}`;
               return (
-                <div key={item.question} role="listitem" className="border-b border-border/50">
+                <div key={item.question} role="listitem" className="border-b border-border">
                   <button
                     type="button"
                     onClick={() => setExpandedFaqIndex(isOpen ? null : idx)}
@@ -99,7 +99,7 @@ export function FaqSection() {
                   <div
                     id={answerId}
                     hidden={!isOpen}
-                    className="pb-5 pr-8 text-sm leading-relaxed text-primary-foreground/85 space-y-2"
+                    className="pb-5 pr-8 text-sm leading-relaxed text-muted-foreground space-y-2"
                   >
                     {item.paragraphs.map((p) => (
                       <p key={p}>{p}</p>
@@ -108,7 +108,7 @@ export function FaqSection() {
                       <p className="pt-1">
                         <a
                           href={item.link.href}
-                          className="underline underline-offset-4 text-primary-foreground"
+                          className="underline underline-offset-4 text-primary"
                         >
                           {item.link.label}
                         </a>

@@ -44,7 +44,7 @@ export function NewsSection() {
     <section
       id="news"
       aria-label="Executed Sites and Environmental Showcase"
-      className="overflow-hidden bg-primary px-6 pb-32 text-primary-foreground"
+      className="overflow-hidden border-t border-border bg-background px-6 pt-20 pb-28 text-foreground"
     >
       <div className="flex h-[77px] items-start justify-between">
         <div className="flex items-end gap-5">
@@ -57,7 +57,7 @@ export function NewsSection() {
           <button
             type="button"
             onClick={() => setSelectedProject(executedProjects[0])}
-            className="mb-0.5 text-xs text-primary-foreground underline underline-offset-2 cursor-pointer"
+            className="mb-0.5 text-xs text-primary underline underline-offset-2 cursor-pointer"
           >
             Inspect Gallery
           </button>
@@ -100,7 +100,7 @@ export function NewsSection() {
                 aria-label={`Inspect project: ${item.title}`}
                 className="group block w-full text-left cursor-pointer"
               >
-                <div className="h-72 md:h-80 overflow-hidden bg-muted">
+                <div className="h-72 md:h-80 overflow-hidden border border-border bg-secondary">
                   <img
                     src={item.image}
                     alt={item.title}
@@ -108,10 +108,10 @@ export function NewsSection() {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <p className="mt-2.5 flex gap-2 text-[10px] uppercase tracking-wider">
-                  <span className="text-primary-foreground">{item.tag}</span>
-                  <span className="text-primary-foreground">·</span>
-                  <span className="text-primary-foreground">{item.category}</span>
+                <p className="mt-2.5 flex gap-2 text-[10px] uppercase tracking-wider text-muted-foreground">
+                  <span>{item.tag}</span>
+                  <span>·</span>
+                  <span>{item.category}</span>
                 </p>
                 <h3 className="mt-2 text-base leading-5 tracking-tight group-hover:underline underline-offset-4">
                   {item.title}
@@ -122,10 +122,10 @@ export function NewsSection() {
         </div>
       </div>
 
-      <div className="mt-6 h-px w-full bg-border/40" aria-hidden="true">
+      <div className="mt-6 h-px w-full bg-border" aria-hidden="true">
         <i
           id="news-bar"
-          className="block h-px bg-primary-foreground transition-all duration-300"
+          className="block h-px bg-primary transition-all duration-300"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>

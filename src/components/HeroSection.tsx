@@ -13,13 +13,12 @@ function HeroMedia() {
         src={ASSETS.heroBg}
         alt="Pharmaceutical scientist in a white lab coat and safety glasses inspecting a flask next to a laboratory reactor"
         fetchPriority="high"
-        className="h-full w-full object-cover object-[center_22%] contrast-[1.05] saturate-[1.18] brightness-[1.04]"
+        className="h-full w-full object-cover object-[center_22%] contrast-[1.04] saturate-[1.12] brightness-[1.05]"
       />
-      {/* Light accent-blue tint preserving rich photo colors while ensuring text contrast */}
-      <div className="absolute inset-0 bg-accent/18 mix-blend-color" />
-      <div className="absolute inset-0 bg-primary/15 mix-blend-soft-light" />
-      <div className="absolute inset-0 bg-gradient-to-r from-accent/35 via-transparent to-accent/15" />
-      <div className="absolute inset-0 bg-gradient-to-b from-background/45 via-transparent to-background/85" />
+      {/* Light white atmospheric vignette preserving rich photo colors and crisp dark-navy text contrast */}
+      <div className="absolute inset-0 bg-white/15" />
+      <div className="absolute inset-0 bg-gradient-to-r from-white/75 via-white/25 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-transparent to-white/95" />
     </div>
   );
 }
@@ -194,8 +193,8 @@ export function HeroSection() {
           amp * 1.15,
           0.0042,
           time * 1.1,
-          "rgba(11, 92, 255, 0.72)",
-          "rgba(255, 255, 255, 0.22)"
+          "rgba(232, 240, 255, 0.85)",
+          "rgba(11, 92, 255, 0.2)"
         );
 
         drawWaveLayer(
@@ -205,14 +204,13 @@ export function HeroSection() {
           amp * 0.95,
           0.0052,
           -time * 0.85 + 1.4,
-          "rgba(10, 31, 134, 0.9)"
+          "rgba(244, 247, 253, 0.94)"
         );
 
         const grad = ctx.createLinearGradient(0, Math.max(0, baseY - 20), 0, h);
-        grad.addColorStop(0, "#0b5cff");
-        grad.addColorStop(0.28, "#0a1f86");
-        grad.addColorStop(0.7, "#001d7c");
-        grad.addColorStop(1, "#001d7c");
+        grad.addColorStop(0, "#f4f7fd");
+        grad.addColorStop(0.28, "#ffffff");
+        grad.addColorStop(1, "#ffffff");
         drawWaveLayer(
           w,
           h,
@@ -221,7 +219,7 @@ export function HeroSection() {
           0.0036,
           time * 0.65 + 2.7,
           grad,
-          "rgba(77, 158, 255, 0.35)"
+          "rgba(10, 31, 92, 0.14)"
         );
 
         ctx.restore();
@@ -537,14 +535,14 @@ function AboutRingStage({
                       y={0}
                       width={440}
                       height={440}
-                      fill={isSelected ? "rgba(11,92,255,0.16)" : "rgba(0,29,124,0.38)"}
+                      fill={isSelected ? "rgba(11,92,255,0.08)" : "rgba(255,255,255,0.48)"}
                       className="transition-colors duration-300"
                     />
                   </g>
                   <path
                     d={arcPath}
                     fill="none"
-                    stroke={isSelected ? "#4D9EFF" : "rgba(232,238,249,0.22)"}
+                    stroke={isSelected ? "#0b5cff" : "rgba(10,31,92,0.18)"}
                     strokeWidth={isSelected ? 2 : 1}
                     className="transition-all duration-300"
                   />

@@ -34,7 +34,7 @@ export function FooterSection() {
     <>
       <footer
         id="footer"
-        className="flex min-h-[580px] flex-col bg-accent px-6 pt-12 pb-8 text-foreground"
+        className="flex min-h-[580px] flex-col border-t border-border bg-accent px-6 pt-12 pb-8 text-foreground"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-8">
           <div className="sm:col-span-2 md:col-span-3">
