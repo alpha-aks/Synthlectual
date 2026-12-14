@@ -26,7 +26,7 @@ export function FaqSection() {
     <section
       id="faq"
       aria-label="FAQs"
-      className="grid grid-cols-1 lg:grid-cols-2 gap-12 border-t border-border bg-secondary/50 px-6 py-28 text-foreground"
+      className="grid grid-cols-1 lg:grid-cols-2 gap-12 border-t border-border bg-transparent px-6 py-28 text-foreground"
     >
       <div>
         <h2

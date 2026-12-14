@@ -38,10 +38,10 @@ export function Header({ onOpenContact }: HeaderProps) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-30 flex items-center justify-between px-5 sm:px-6 md:px-7 py-3.5 text-foreground transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-30 flex items-center justify-between px-5 sm:px-6 md:px-7 py-3.5 text-foreground backdrop-blur-md border-b transition-all duration-300 ${
         scrolled
-          ? "bg-white/95 backdrop-blur-md border-b border-border shadow-xs"
-          : "bg-white/85 backdrop-blur-md border-b border-border/60"
+          ? "bg-gradient-to-r from-[#d8e8ff]/95 via-[#e6f0ff]/95 to-[#d4e6ff]/95 border-[#b3cdf8] shadow-[0_6px_24px_rgba(11,92,255,0.1)]"
+          : "bg-gradient-to-r from-[#dfeaff]/88 via-[#eaf2ff]/88 to-[#dbe9ff]/88 border-[#c2d8fa]"
       }`}
     >
       <a href="#flow" aria-label="Synthlectual home" className="shrink-0">
@@ -53,7 +53,7 @@ export function Header({ onOpenContact }: HeaderProps) {
           <a
             key={link.href}
             href={link.href}
-            className="text-foreground/80 hover:text-foreground transition-colors"
+            className="text-foreground/85 hover:text-primary transition-colors"
           >
             {link.label}
           </a>
@@ -61,7 +61,7 @@ export function Header({ onOpenContact }: HeaderProps) {
         <button
           type="button"
           onClick={onOpenContact}
-          className="border border-border bg-white px-4 py-2 text-xs font-medium text-foreground hover:bg-secondary transition-colors cursor-pointer"
+          className="bg-primary px-4 py-2 text-xs font-medium text-primary-foreground shadow-xs hover:brightness-110 transition-all cursor-pointer"
         >
           Contact
         </button>
@@ -73,7 +73,7 @@ export function Header({ onOpenContact }: HeaderProps) {
         aria-expanded={mobileOpen}
         aria-controls="mobile-nav-drawer"
         onClick={() => setMobileOpen((prev) => !prev)}
-        className="md:hidden flex size-10 items-center justify-center border border-border bg-white text-foreground cursor-pointer"
+        className="md:hidden flex size-10 items-center justify-center border border-[#b3cdf8] bg-white/80 text-foreground cursor-pointer"
       >
         <Icon icon={mobileOpen ? "lucide:x" : "lucide:menu"} className="size-5" />
       </button>
@@ -81,7 +81,7 @@ export function Header({ onOpenContact }: HeaderProps) {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="md:hidden fixed inset-0 z-40 flex flex-col bg-white/98 backdrop-blur-md px-6 pt-5 pb-10 text-foreground"
+          className="md:hidden fixed inset-0 z-40 flex flex-col bg-gradient-to-b from-[#e4efff]/98 to-[#f4f8ff]/98 backdrop-blur-md px-6 pt-5 pb-10 text-foreground"
         >
           <div className="flex items-center justify-between">
             <BrandLogo className="w-32" />

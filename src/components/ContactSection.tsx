@@ -49,8 +49,8 @@ export function ContactSection({
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/60 to-white/15" />
-      <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-white via-white/80 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#eef5ff]/92 via-[#f4f8ff]/65 to-[#f4f8ff]/15" />
+      <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#eef5ff] via-[#f4f8ff]/80 to-transparent" />
 
       <h2
         id="cta-h"

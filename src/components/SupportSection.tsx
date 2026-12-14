@@ -6,14 +6,14 @@ export function SupportSection() {
     <section
       id="support"
       aria-label="Consulting Desks and Legal Registration"
-      className="border-t border-border bg-secondary/50 px-6 pb-28 pt-16 text-foreground"
+      className="border-t border-border bg-transparent px-6 pb-28 pt-16 text-foreground"
     >
       <p className="font-mono text-[9px] uppercase leading-none tracking-[0.22em] text-muted-foreground">
         Direct Desks · MSME Registration
       </p>
       <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Direct Consulting Desks */}
-        <article className="flex min-h-[520px] flex-col rounded-sm border border-border bg-background px-6 py-7 text-foreground shadow-xs">
+        <article className="flex min-h-[520px] flex-col rounded-sm border border-border bg-white/85 backdrop-blur-xs px-6 py-7 text-foreground shadow-xs">
           <div>
             <h3 className="text-4xl md:text-[47px] font-light leading-[1.02] tracking-[-0.06em]">
               Direct Consulting
@@ -57,7 +57,7 @@ export function SupportSection() {
         </article>
 
         {/* Legal & MSME Details */}
-        <article className="flex min-h-[520px] flex-col rounded-sm border border-border bg-background px-6 py-7 text-foreground shadow-xs">
+        <article className="flex min-h-[520px] flex-col rounded-sm border border-border bg-white/85 backdrop-blur-xs px-6 py-7 text-foreground shadow-xs">
           <div>
             <h3 className="max-w-[430px] text-4xl md:text-[47px] font-light leading-[1.02] tracking-[-0.06em]">
               Legal Details

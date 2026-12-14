@@ -102,7 +102,7 @@ export function PartnersSection() {
     <section
       id="clients"
       aria-labelledby="ptn-h"
-      className="overflow-hidden border-t border-border bg-background pt-16 pb-28 text-foreground"
+      className="overflow-hidden border-t border-border bg-[#e9f2ff]/60 backdrop-blur-[2px] pt-16 pb-28 text-foreground"
     >
       <div className="px-6 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>

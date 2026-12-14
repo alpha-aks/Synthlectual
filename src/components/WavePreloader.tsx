@@ -96,7 +96,7 @@ export function WavePreloader() {
       const baseY = -90 + eased * (h + 210);
       const amp = 14 + Math.sin(t * Math.PI) * 34;
 
-      // Layer 1: Pearl ice-white crest
+      // Layer 1: Light sky-blue wave crest
       drawDescendingWave(
         w,
         h,
@@ -104,11 +104,11 @@ export function WavePreloader() {
         amp * 1.15,
         0.0044,
         waveTime * 1.15,
-        "rgba(232, 240, 255, 0.85)",
-        "rgba(11, 92, 255, 0.2)"
+        "rgba(214, 232, 255, 0.88)",
+        "rgba(11, 92, 255, 0.22)"
       );
 
-      // Layer 2: Soft off-white swell
+      // Layer 2: Soft ice-blue swell
       drawDescendingWave(
         w,
         h,
@@ -116,14 +116,14 @@ export function WavePreloader() {
         amp * 0.95,
         0.0054,
         -waveTime * 0.9 + 1.2,
-        "rgba(244, 247, 253, 0.95)"
+        "rgba(235, 243, 255, 0.96)"
       );
 
-      // Layer 3: Pure white base matching --background (#ffffff)
+      // Layer 3: Light blue textured base (#f4f8ff -> #e8f1ff)
       const grad = ctx.createLinearGradient(0, Math.max(0, baseY), 0, h);
-      grad.addColorStop(0, "#f4f7fd");
-      grad.addColorStop(0.3, "#ffffff");
-      grad.addColorStop(1, "#ffffff");
+      grad.addColorStop(0, "#e6f0ff");
+      grad.addColorStop(0.35, "#f4f8ff");
+      grad.addColorStop(1, "#edf4ff");
       drawDescendingWave(
         w,
         h,
@@ -132,7 +132,7 @@ export function WavePreloader() {
         0.0038,
         waveTime * 0.7 + 2.5,
         grad,
-        "rgba(10, 31, 92, 0.14)"
+        "rgba(11, 92, 255, 0.16)"
       );
 
       if (elapsed < totalMs) {

@@ -41,7 +41,7 @@ export function AssociatesSection() {
     <section
       id="associates"
       aria-label="Founder and Associates"
-      className="border-t border-border bg-secondary/50 pt-24 pb-28 text-foreground"
+      className="border-t border-border bg-transparent pt-24 pb-28 text-foreground"
     >
       <div className="px-6">
         {/* Header Row */}
@@ -71,7 +71,7 @@ export function AssociatesSection() {
         </div>
 
         {/* Founder Spotlight Card */}
-        <div className="mb-12 border border-border bg-background p-6 md:p-8 shadow-xs">
+        <div className="mb-12 border border-border bg-white/80 backdrop-blur-xs p-6 md:p-8 shadow-xs">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col items-start gap-4">
               <div className="h-44 w-36 shrink-0 overflow-hidden rounded-sm border border-border bg-secondary">
@@ -162,7 +162,7 @@ export function AssociatesSection() {
                   {isExpanded && (
                     <div
                       id={panelId}
-                      className="bg-background border-t border-border px-4 sm:px-6 py-6 text-xs space-y-6"
+                      className="bg-white/80 backdrop-blur-xs border-t border-border px-4 sm:px-6 py-6 text-xs space-y-6"
                     >
                       <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
                         {div.summaryNote}

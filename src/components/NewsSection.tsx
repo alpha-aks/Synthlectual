@@ -44,7 +44,7 @@ export function NewsSection() {
     <section
       id="news"
       aria-label="Executed Sites and Environmental Showcase"
-      className="overflow-hidden border-t border-border bg-background px-6 pt-20 pb-28 text-foreground"
+      className="overflow-hidden border-t border-border bg-[#e9f2ff]/60 backdrop-blur-[2px] px-6 pt-20 pb-28 text-foreground"
     >
       <div className="flex h-[77px] items-start justify-between">
         <div className="flex items-end gap-5">

@@ -13,12 +13,13 @@ function HeroMedia() {
         src={ASSETS.heroBg}
         alt="Pharmaceutical scientist in a white lab coat and safety glasses inspecting a flask next to a laboratory reactor"
         fetchPriority="high"
-        className="h-full w-full object-cover object-[center_22%] contrast-[1.04] saturate-[1.12] brightness-[1.05]"
+        className="h-full w-full object-cover object-[center_22%] contrast-[1.05] saturate-[1.14] brightness-[1.04]"
       />
-      {/* Light white atmospheric vignette preserving rich photo colors and crisp dark-navy text contrast */}
-      <div className="absolute inset-0 bg-white/15" />
-      <div className="absolute inset-0 bg-gradient-to-r from-white/75 via-white/25 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-transparent to-white/95" />
+      {/* Light blue tint accent preserving vibrant photo tones and crisp dark-navy text contrast */}
+      <div className="absolute inset-0 bg-primary/22 mix-blend-color" />
+      <div className="absolute inset-0 bg-[#3b82f6]/18 mix-blend-soft-light" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#dbeafe]/80 via-[#eff6ff]/30 to-[#bfdbfe]/20" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#e6f0ff]/75 via-transparent to-[#f4f8ff]/95" />
     </div>
   );
 }
@@ -193,8 +194,8 @@ export function HeroSection() {
           amp * 1.15,
           0.0042,
           time * 1.1,
-          "rgba(232, 240, 255, 0.85)",
-          "rgba(11, 92, 255, 0.2)"
+          "rgba(214, 232, 255, 0.85)",
+          "rgba(11, 92, 255, 0.22)"
         );
 
         drawWaveLayer(
@@ -204,13 +205,13 @@ export function HeroSection() {
           amp * 0.95,
           0.0052,
           -time * 0.85 + 1.4,
-          "rgba(244, 247, 253, 0.94)"
+          "rgba(235, 243, 255, 0.95)"
         );
 
         const grad = ctx.createLinearGradient(0, Math.max(0, baseY - 20), 0, h);
-        grad.addColorStop(0, "#f4f7fd");
-        grad.addColorStop(0.28, "#ffffff");
-        grad.addColorStop(1, "#ffffff");
+        grad.addColorStop(0, "#e6f0ff");
+        grad.addColorStop(0.28, "#f4f8ff");
+        grad.addColorStop(1, "#edf4ff");
         drawWaveLayer(
           w,
           h,
@@ -219,7 +220,7 @@ export function HeroSection() {
           0.0036,
           time * 0.65 + 2.7,
           grad,
-          "rgba(10, 31, 92, 0.14)"
+          "rgba(11, 92, 255, 0.16)"
         );
 
         ctx.restore();
@@ -260,7 +261,7 @@ export function HeroSection() {
 
   if (reducedMotion) {
     return (
-      <section id="flow" ref={flowRef} className="relative overflow-hidden bg-background text-foreground">
+      <section id="flow" ref={flowRef} className="relative overflow-hidden bg-transparent text-foreground">
         <div className="relative h-[88vh] min-h-[620px] max-h-[920px] w-full overflow-hidden">
           <div id="hero" className="relative h-full w-full">
             <HeroMedia />
@@ -284,7 +285,7 @@ export function HeroSection() {
     <section
       id="flow"
       ref={flowRef}
-      className="relative h-[270vh] bg-background text-foreground"
+      className="relative h-[270vh] bg-transparent text-foreground"
     >
       <div id="about" className="pointer-events-none absolute left-0 top-[172vh] h-px w-px" aria-hidden="true" />
 

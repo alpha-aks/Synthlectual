@@ -67,21 +67,21 @@
 }
 
 :root {
-  --background: #ffffff;
+  --background: #f4f8ff;
   --foreground: #0a1f5c;
   --primary: #0b5cff;
   --primary-foreground: #ffffff;
-  --secondary: #f4f7fd;
+  --secondary: #e8f1ff;
   --secondary-foreground: #0a1f5c;
-  --tertiary: #ffffff;
-  --muted: #f4f7fd;
-  --muted-foreground: #4c5e8a;
-  --accent: #ffffff;
+  --tertiary: #eff5ff;
+  --muted: #eaf2ff;
+  --muted-foreground: #465b88;
+  --accent: #edf4ff;
   --destructive: #ef4444;
-  --card: #f8faff;
+  --card: #f8fbff;
   --card-foreground: #0a1f5c;
-  --border: #d5e0f2;
-  --input: #d5e0f2;
+  --border: #c9dbf7;
+  --input: #c9dbf7;
   --ring: #0b5cff;
   --radius: 3px;
   --font-sans: Inter, sans-serif;
@@ -91,7 +91,7 @@
   --shadow-offset-y: 10;
   --shadow-blur: 30;
   --shadow-spread: -8;
-  --shadow-color: rgba(15, 23, 42, 0.08);
+  --shadow-color: rgba(11, 92, 255, 0.08);
   --accent-foreground: #0a1f5c;
   --tertiary-foreground: #0a1f5c;
   --destructive-foreground: #ffffff;
@@ -100,6 +100,26 @@
   --tertiary-text: #0a1f5c;
   --accent-text: #0b5cff;
   --destructive-text: #dc2626;
+}
+
+.web-blue-texture {
+  background-color: #f4f8ff;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(59, 130, 246, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(11, 92, 255, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 22% 62%, rgba(96, 165, 250, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 78% 82%, rgba(56, 189, 248, 0.12) 0%, transparent 44%),
+    radial-gradient(rgba(11, 92, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(to right, rgba(11, 92, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 92, 255, 0.035) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    24px 24px,
+    96px 96px,
+    96px 96px;
 }
 
 .brand-gradient { background-image: linear-gradient(135deg, var(--background), var(--secondary)); }

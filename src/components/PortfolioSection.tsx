@@ -51,7 +51,7 @@ export function PortfolioSection() {
     <section
       id="portfolio"
       aria-label="Services and Capabilities"
-      className="overflow-hidden bg-background pt-16 pb-28 md:pb-36 text-foreground"
+      className="overflow-hidden bg-transparent pt-16 pb-28 md:pb-36 text-foreground"
     >
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
