@@ -2,7 +2,11 @@ import { useId, useState, type KeyboardEvent } from "react";
 import { Icon } from "@iconify/react";
 import { faqs, faqTabs, type FaqCategory } from "../data/synthlectualData";
 
-export function FaqSection() {
+interface FaqSectionProps {
+  onNavigate?: (to: string) => void;
+}
+
+export function FaqSection({ onNavigate }: FaqSectionProps) {
   const [activeFaqTab, setActiveFaqTab] = useState<FaqCategory>("overview");
   const [expandedFaqIndex, setExpandedFaqIndex] = useState<number | null>(null);
   const baseId = useId();
@@ -39,6 +43,19 @@ export function FaqSection() {
           Answers about Synthlectual Laboratories, regulatory audits, DISH/PESO licensing,
           environmental consulting, and turnkey engineering.
         </p>
+        {onNavigate && (
+          <a
+            href="/faq"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate("/faq");
+            }}
+            className="mt-6 inline-flex items-center gap-2 border border-border/50 px-4 py-2.5 text-xs text-primary-foreground hover:bg-secondary transition-colors"
+          >
+            <span>Open Full FAQ Directory</span>
+            <Icon icon="lucide:arrow-right" className="size-3.5" />
+          </a>
+        )}
       </div>
 
       <div className="w-full max-w-[688px]">

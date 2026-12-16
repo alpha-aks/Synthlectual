@@ -166,7 +166,9 @@ export function WavePreloader() {
             : "opacity-100 translate-y-0 scale-100"
         }`}
       >
-        <BrandLogo className="w-56 sm:w-72" />
+        <div className="rounded-full bg-white px-8 py-4 shadow-[0_20px_50px_rgba(0,12,60,0.45)]">
+          <BrandLogo className="w-52 sm:w-64" />
+        </div>
         <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-foreground/75">
           Intelligent Synthetic Solutions
         </span>

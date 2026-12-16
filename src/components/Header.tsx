@@ -4,28 +4,22 @@ import { BrandLogo } from "./BrandLogo";
 import { LiquidGlassArrow } from "./LiquidGlassArrow";
 
 const NAV_LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#portfolio" },
-  { label: "Associates", href: "#associates" },
-  { label: "Clients", href: "#clients" },
-  { label: "Support", href: "#support" },
-  { label: "FAQ", href: "#faq" },
+  { label: "About", href: "/about-us" },
+  { label: "Services", href: "/#portfolio" },
+  { label: "Associates", href: "/#associates" },
+  { label: "Clients", href: "/clients" },
+  { label: "Support", href: "/support" },
+  { label: "FAQ", href: "/faq" },
 ];
 
 interface HeaderProps {
+  currentPath: string;
+  onNavigate: (to: string) => void;
   onOpenContact: () => void;
 }
 
-export function Header({ onOpenContact }: HeaderProps) {
+export function Header({ currentPath, onNavigate, onOpenContact }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -38,30 +32,54 @@ export function Header({ onOpenContact }: HeaderProps) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-30 flex items-center justify-between px-6 md:px-7 py-4 text-foreground transition-colors duration-300 ${
-        scrolled
-          ? "bg-background/80 backdrop-blur-md border-b border-border/15"
-          : "bg-transparent"
-      }`}
+      className="fixed inset-x-0 top-0 z-30 flex items-center justify-between bg-gradient-to-b from-[#001d7c] from-15% via-[#001d7c]/80 via-60% to-transparent px-6 md:px-7 pt-3.5 pb-6 text-foreground"
     >
-      <a href="#flow" aria-label="Synthlectual home" className="shrink-0">
-        <BrandLogo className="w-32 md:w-40" />
+      <a
+        href="/"
+        onClick={(e) => {
+          e.preventDefault();
+          onNavigate("/");
+        }}
+        aria-label="Synthlectual home"
+        className="shrink-0"
+      >
+        <BrandLogo onDark className="w-28 md:w-36" />
       </a>
 
       <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-xs tracking-wide">
-        {NAV_LINKS.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            className="opacity-85 hover:opacity-100 transition-opacity"
-          >
-            {link.label}
-          </a>
-        ))}
+        {NAV_LINKS.map((link) => {
+          const isActive =
+            (link.href === "/about-us" &&
+              (currentPath === "/about-us" || currentPath === "/about")) ||
+            (link.href === "/#portfolio" &&
+              (currentPath === "/services" || currentPath.startsWith("/services/"))) ||
+            ((link.href === "/clients" || link.href === "/support" || link.href === "/faq") &&
+              currentPath === link.href);
+          return (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(link.href);
+              }}
+              aria-current={isActive ? "page" : undefined}
+              className={`transition-opacity ${
+                isActive ? "opacity-100 underline underline-offset-4" : "opacity-85 hover:opacity-100"
+              }`}
+            >
+              {link.label}
+            </a>
+          );
+        })}
         <button
           type="button"
           onClick={onOpenContact}
-          className="border border-border/50 px-3.5 py-2 text-xs hover:bg-primary hover:border-primary transition-colors cursor-pointer"
+          className={`border px-3.5 py-2 text-xs transition-colors cursor-pointer ${
+            currentPath === "/contact" || currentPath === "/contact-us"
+              ? "border-primary bg-primary text-primary-foreground"
+              : "border-border/50 hover:bg-primary hover:border-primary"
+          }`}
         >
           Contact
         </button>
@@ -73,7 +91,7 @@ export function Header({ onOpenContact }: HeaderProps) {
         aria-expanded={mobileOpen}
         aria-controls="mobile-nav-drawer"
         onClick={() => setMobileOpen((prev) => !prev)}
-        className="md:hidden flex size-10 items-center justify-center border border-border/50 bg-background/60 backdrop-blur-sm cursor-pointer"
+        className="md:hidden flex size-10 items-center justify-center border border-border/50 bg-background/60 backdrop-blur-sm text-foreground cursor-pointer"
       >
         <Icon icon={mobileOpen ? "lucide:x" : "lucide:menu"} className="size-5" />
       </button>
@@ -81,15 +99,15 @@ export function Header({ onOpenContact }: HeaderProps) {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="md:hidden fixed inset-0 z-40 flex flex-col bg-background/95 backdrop-blur-md px-6 pt-6 pb-10"
+          className="md:hidden fixed inset-0 z-40 flex flex-col bg-background/95 backdrop-blur-md px-6 pt-6 pb-10 text-foreground"
         >
           <div className="flex items-center justify-between">
-            <BrandLogo className="w-32" />
+            <BrandLogo onDark className="w-32" />
             <button
               type="button"
               aria-label="Close navigation menu"
               onClick={() => setMobileOpen(false)}
-              className="flex size-10 items-center justify-center border border-border/50 cursor-pointer"
+              className="flex size-10 items-center justify-center border border-border/50 text-foreground cursor-pointer"
             >
               <Icon icon="lucide:x" className="size-5" />
             </button>
@@ -99,7 +117,11 @@ export function Header({ onOpenContact }: HeaderProps) {
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileOpen(false);
+                  onNavigate(link.href);
+                }}
                 className="border-b border-border/20 pb-3 hover:text-primary transition-colors"
               >
                 {link.label}

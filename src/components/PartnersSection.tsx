@@ -1,6 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-import { Icon } from "@iconify/react";
-import { additionalClientLogo, allClientNames, clients } from "../data/synthlectualData";
+import { clients, type ClientItem } from "../data/synthlectualData";
 import { LiquidGlassArrow } from "./LiquidGlassArrow";
 
 interface BrickSlot {
@@ -10,32 +8,44 @@ interface BrickSlot {
   gapWidth?: string;
 }
 
-const row1Base: BrickSlot[] = [
-  { type: "client", name: clients[0].name, logo: clients[0].logo },
-  { type: "client", name: clients[1].name, logo: clients[1].logo },
-  { type: "gap", gapWidth: "w-32 sm:w-52" },
-  { type: "client", name: clients[2].name, logo: clients[2].logo },
-  { type: "client", name: clients[3].name, logo: clients[3].logo },
-  { type: "gap", gapWidth: "w-24 sm:w-40" },
-];
+function buildBrickRow(items: ClientItem[], gapsAfterIndices: Record<number, string>, leadingGap?: string): BrickSlot[] {
+  const slots: BrickSlot[] = [];
+  if (leadingGap) {
+    slots.push({ type: "gap", gapWidth: leadingGap });
+  }
+  items.forEach((client, idx) => {
+    slots.push({ type: "client", name: client.name, logo: client.logo });
+    if (gapsAfterIndices[idx]) {
+      slots.push({ type: "gap", gapWidth: gapsAfterIndices[idx] });
+    }
+  });
+  return slots;
+}
 
-const row2Base: BrickSlot[] = [
-  { type: "gap", gapWidth: "w-28 sm:w-48" },
-  { type: "client", name: clients[4].name, logo: clients[4].logo },
-  { type: "client", name: clients[5].name, logo: clients[5].logo },
-  { type: "gap", gapWidth: "w-24 sm:w-36" },
-  { type: "client", name: clients[6].name, logo: clients[6].logo },
-  { type: "client", name: clients[7].name, logo: clients[7].logo },
-];
+const row1Base = buildBrickRow(clients.slice(0, 11), {
+  1: "w-28 sm:w-44",
+  4: "w-24 sm:w-36",
+  7: "w-32 sm:w-52",
+  10: "w-24 sm:w-40",
+});
 
-const row3Base: BrickSlot[] = [
-  { type: "client", name: clients[8].name, logo: clients[8].logo },
-  { type: "gap", gapWidth: "w-28 sm:w-44" },
-  { type: "client", name: clients[9].name, logo: clients[9].logo },
-  { type: "client", name: clients[10].name, logo: clients[10].logo },
-  { type: "gap", gapWidth: "w-20 sm:w-32" },
-  { type: "client", name: "Viswa", logo: additionalClientLogo },
-];
+const row2Base = buildBrickRow(
+  clients.slice(11, 22),
+  {
+    2: "w-24 sm:w-36",
+    5: "w-32 sm:w-48",
+    8: "w-20 sm:w-32",
+  },
+  "w-28 sm:w-48"
+);
+
+const row3Base = buildBrickRow(clients.slice(22, 33), {
+  0: "w-24 sm:w-40",
+  3: "w-28 sm:w-44",
+  6: "w-20 sm:w-32",
+  9: "w-28 sm:w-44",
+  10: "w-20 sm:w-36",
+});
 
 function BrickMarqueeRow({
   slots,
@@ -58,7 +68,7 @@ function BrickMarqueeRow({
             key={`${keyPrefix}-${slot.name}-${idx}`}
             className="flex min-h-[186px] w-[240px] sm:w-[290px] shrink-0 flex-col justify-between bg-muted p-3.5"
           >
-            <span className="flex flex-1 items-center justify-center rounded-sm bg-white/95 p-4">
+            <span className="flex flex-1 items-center justify-center rounded-sm bg-white p-4">
               <img
                 src={slot.logo}
                 alt={slot.name}
@@ -87,17 +97,11 @@ function BrickMarqueeRow({
   );
 }
 
-export function PartnersSection() {
-  const [showAllClients, setShowAllClients] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
+interface PartnersSectionProps {
+  onNavigate: (to: string) => void;
+}
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (showAllClients && !dialog.open) dialog.showModal();
-    else if (!showAllClients && dialog.open) dialog.close();
-  }, [showAllClients]);
-
+export function PartnersSection({ onNavigate }: PartnersSectionProps) {
   return (
     <section
       id="clients"
@@ -118,14 +122,17 @@ export function PartnersSection() {
           </h2>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setShowAllClients(true)}
+        <a
+          href="/clients"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate("/clients");
+          }}
           className="group inline-flex w-fit items-center gap-6 bg-secondary px-5 py-3.5 text-xs text-secondary-foreground hover:bg-background transition-colors cursor-pointer"
         >
-          <span>All {allClientNames.length} Clients</span>
+          <span>All {clients.length} Clients</span>
           <LiquidGlassArrow direction="right" size="sm" />
-        </button>
+        </a>
       </div>
 
       {/* 3-Row Staggered Brick Marquee with Intentional Gaps */}
@@ -134,49 +141,6 @@ export function PartnersSection() {
         <BrickMarqueeRow slots={row2Base} trackClass="marquee-track-right" />
         <BrickMarqueeRow slots={row3Base} trackClass="marquee-track-slow" />
       </div>
-
-      {/* Full Clients Directory Dialog */}
-      <dialog
-        ref={dialogRef}
-        onClose={() => setShowAllClients(false)}
-        onClick={(e) => {
-          if (e.target === dialogRef.current) setShowAllClients(false);
-        }}
-        aria-labelledby="clients-dialog-title"
-        className="m-auto w-[min(92vw,760px)] max-h-[82vh] overflow-hidden rounded-sm border border-border/35 bg-background p-0 text-foreground shadow-2xl"
-      >
-        <div className="flex flex-col max-h-[82vh]">
-          <div className="flex items-center justify-between border-b border-border/20 px-6 py-4">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                Synthlectual Laboratories
-              </p>
-              <h3 id="clients-dialog-title" className="font-heading text-xl font-normal">
-                Our Valuable Clients ({allClientNames.length})
-              </h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowAllClients(false)}
-              aria-label="Close clients list"
-              className="flex size-8 items-center justify-center border border-border/30 hover:bg-secondary cursor-pointer"
-            >
-              <Icon icon="lucide:x" className="size-4" />
-            </button>
-          </div>
-
-          <div className="overflow-y-auto p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs">
-            {allClientNames.map((name) => (
-              <div
-                key={name}
-                className="border border-border/20 bg-secondary/45 px-3 py-2.5 font-medium"
-              >
-                {name}
-              </div>
-            ))}
-          </div>
-        </div>
-      </dialog>
     </section>
   );
 }

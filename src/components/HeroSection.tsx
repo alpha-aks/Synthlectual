@@ -392,8 +392,8 @@ const PILLAR_DISPLAY: Record<
   mfg: {
     headline: "Compliant, safe & sustainable",
     subline:
-      "End-to-end cGMP/ISO 9001 & 17025 global quality audits, DISH & PESO statutory approvals, Environmental Clearance (EC), ETP/STP, LCA & ISO 14064 carbon accounting.",
-    tags: ["USFDA · EUGMP · WHO", "DISH & PESO", "EC · ETP · STP", "ISO 14064 · LCA"],
+      "End-to-end cGMP/ISO 9001 & 17025 global quality audits, MPCB & CPCB permissions (CTE, CTO, CCCR & EPR), DISH & PESO licensing, Environmental Clearance (EC), ETP/STP, Rule-9 & LCA.",
+    tags: ["USFDA · EUGMP · WHO", "MPCB · CPCB · EPR", "DISH & PESO", "EC · ETP · Rule-9"],
     image: ASSETS.labPhoto,
     innerR: 96,
     outerR: 142,
@@ -403,8 +403,8 @@ const PILLAR_DISPLAY: Record<
   com: {
     headline: "Engineering industrial excellence",
     subline:
-      "Turnkey greenfield plant design with Entech Solutions—integrating clean room architecture, HVAC, MEP, process instrumentation, electrical systems, and automation.",
-    tags: ["Clean Room Design", "HVAC & MEP", "3D Reactor CAD", "Turnkey Greenfield"],
+      "Turnkey greenfield plant design with Entech Solutions—integrating clean room architecture, HVAC, MEP, process equipment design & fabrication, instrumentation, electrical systems, and automation.",
+    tags: ["Clean Room Design", "HVAC & MEP", "Process Equipment", "Turnkey Greenfield"],
     image: ASSETS.contactBg,
     innerR: 48,
     outerR: 90,

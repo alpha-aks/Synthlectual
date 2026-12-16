@@ -1,7 +1,38 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
-import { associateDivisions, founderProfile } from "../data/synthlectualData";
+import { associateDivisions, founderProfile, type AssociateProfile } from "../data/synthlectualData";
 import { LiquidGlassArrow } from "./LiquidGlassArrow";
+
+function AssociateAvatar({
+  person,
+  className,
+}: {
+  person: AssociateProfile;
+  className: string;
+}) {
+  if (person.photo) {
+    return (
+      <img
+        src={person.photo}
+        alt={person.name}
+        loading="lazy"
+        className={`shrink-0 rounded-sm border border-border/30 bg-background/60 p-0.5 object-contain ${className}`}
+      />
+    );
+  }
+
+  return (
+    <div
+      aria-label={`${person.name} — advisory emblem`}
+      className={`shrink-0 rounded-sm border border-border/40 bg-gradient-to-br from-primary/35 via-secondary to-background flex flex-col items-center justify-center gap-1.5 p-2 text-center ${className}`}
+    >
+      <Icon icon="lucide:shield-check" className="size-7 text-primary" />
+      <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-primary-foreground/85">
+        MPCB Advisory
+      </span>
+    </div>
+  );
+}
 
 export function AssociatesSection() {
   // Default Engineering or Chemical expandable; start with first row or null so users can click + on any division
@@ -60,11 +91,11 @@ export function AssociatesSection() {
           </div>
           <div className="md:col-span-5 flex md:items-center md:justify-end md:pt-16">
             <div className="flex items-center gap-4">
-              <b className="text-6xl font-normal leading-none tracking-[-0.08em]">14+</b>
+              <b className="text-6xl font-normal leading-none tracking-[-0.08em]">16+</b>
               <p className="text-xs leading-tight text-primary-foreground">
                 Subject-matter experts across chemistry,
                 <br />
-                quality audits, DISH/PESO, environment &amp; engineering
+                quality audits, MPCB/CPCB, DISH/PESO, environment &amp; engineering
               </p>
             </div>
           </div>
@@ -74,11 +105,11 @@ export function AssociatesSection() {
         <div className="mb-12 border border-border/40 bg-secondary/55 p-6 md:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col items-start gap-4">
-              <div className="h-44 w-36 shrink-0 overflow-hidden rounded-sm border border-border/40 bg-background">
+              <div className="h-44 w-36 shrink-0 overflow-hidden rounded-sm border border-border/40 bg-background/60 p-0.5">
                 <img
                   src={founderProfile.photo}
                   alt={founderProfile.name}
-                  className="h-full w-full object-cover object-top"
+                  className="h-full w-full object-contain"
                 />
               </div>
               <div>
@@ -179,14 +210,7 @@ export function AssociatesSection() {
                             key={person.name}
                             className="flex flex-col sm:flex-row gap-4 border border-border/30 bg-background/40 p-4 rounded-sm"
                           >
-                            <div className="h-32 w-28 shrink-0 overflow-hidden rounded-sm border border-border/30 bg-muted">
-                              <img
-                                src={person.photo}
-                                alt={person.name}
-                                loading="lazy"
-                                className="h-full w-full object-cover object-top"
-                              />
-                            </div>
+                            <AssociateAvatar person={person} className="h-32 w-28" />
                             <div className="flex-1 min-w-0">
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <h4 className="text-base font-medium text-foreground">
@@ -254,7 +278,7 @@ export function AssociatesSection() {
 
                           {div.diagram && (
                             <div className="lg:col-span-3">
-                              <div className="overflow-hidden rounded-sm border border-border/30 bg-white p-2">
+                              <div className="overflow-hidden rounded-sm border border-border/35 bg-background/60 p-1">
                                 <img
                                   src={div.diagram.src}
                                   alt={div.diagram.caption}
@@ -316,10 +340,10 @@ export function AssociatesSection() {
               synthlectual@gmail.com
             </a>
             <a
-              href="mailto:ceo@synthlectual.com"
+              href="tel:+918511120808"
               className="normal-case tracking-normal text-primary-foreground underline underline-offset-2"
             >
-              ceo@synthlectual.com
+              +91 85111 20808
             </a>
           </p>
           <button
@@ -392,11 +416,7 @@ export function AssociatesSection() {
                   key={`${person.division}-${person.name}`}
                   className="flex gap-3.5 border border-border/20 bg-secondary/40 p-4 text-xs"
                 >
-                  <img
-                    src={person.photo}
-                    alt={person.name}
-                    className="h-24 w-20 shrink-0 rounded-sm object-cover object-top border border-border/30"
-                  />
+                  <AssociateAvatar person={person} className="h-24 w-20" />
                   <div>
                     <span className="text-[9px] uppercase tracking-[0.14em] text-primary">
                       {person.division}

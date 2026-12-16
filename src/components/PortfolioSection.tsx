@@ -1,23 +1,23 @@
 import { useEffect, useRef, useState } from "react";
-import { Icon } from "@iconify/react";
-import { services, type ServiceItem } from "../data/synthlectualData";
+import { services } from "../data/synthlectualData";
 import { LiquidGlassArrow } from "./LiquidGlassArrow";
 
-export function PortfolioSection() {
+let savedPortfolioScrollLeft = 0;
+
+interface PortfolioSectionProps {
+  onNavigate?: (to: string) => void;
+}
+
+export function PortfolioSection({ onNavigate }: PortfolioSectionProps) {
   const [currentServiceIndex, setCurrentServiceIndex] = useState(0);
-  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (selectedService && !dialog.open) {
-      dialog.showModal();
-    } else if (!selectedService && dialog.open) {
-      dialog.close();
+    const el = scrollRef.current;
+    if (el && savedPortfolioScrollLeft > 0) {
+      el.scrollLeft = savedPortfolioScrollLeft;
     }
-  }, [selectedService]);
+  }, []);
 
   const handleStep = (direction: "prev" | "next") => {
     const nextIndex =
@@ -38,6 +38,7 @@ export function PortfolioSection() {
   const handleScrollSync = () => {
     const el = scrollRef.current;
     if (!el) return;
+    savedPortfolioScrollLeft = el.scrollLeft;
     const maxScroll = el.scrollWidth - el.clientWidth;
     if (maxScroll <= 0) return;
     const ratio = el.scrollLeft / maxScroll;
@@ -109,16 +110,21 @@ export function PortfolioSection() {
           onScroll={handleScrollSync}
           className="mt-10 flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {services.map((service, idx) => (
+          {services.map((service) => (
             <article key={service.id} className="w-64 shrink-0 snap-start">
-              <button
-                type="button"
-                onClick={() => {
-                  setCurrentServiceIndex(idx);
-                  setSelectedService(service);
+              <a
+                href={`/services/${service.id}`}
+                onClick={(e) => {
+                  if (scrollRef.current) {
+                    savedPortfolioScrollLeft = scrollRef.current.scrollLeft;
+                  }
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate(`/services/${service.id}`);
+                  }
                 }}
                 aria-label={`View details for ${service.title}`}
-                className="group w-full text-left cursor-pointer"
+                className="group block w-full text-left cursor-pointer"
               >
                 <div className="relative h-72 overflow-hidden bg-card rounded-sm">
                   <span className="absolute left-3 top-3 z-20 text-[10px] uppercase tracking-[0.08em] bg-background/85 px-2 py-0.5 backdrop-blur-xs">
@@ -140,16 +146,8 @@ export function PortfolioSection() {
                   <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">
                     {service.subtitle}
                   </p>
-                  <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 border-t border-border/20 pt-2 text-[11px]">
-                    {service.scope.map((item) => (
-                      <div key={item.label} className="flex items-baseline gap-1.5">
-                        <small className="text-[10px] text-muted-foreground">{item.label}</small>
-                        <b className="font-mono font-medium">{item.detail}</b>
-                      </div>
-                    ))}
-                  </div>
                 </div>
-              </button>
+              </a>
             </article>
           ))}
         </div>
@@ -161,86 +159,6 @@ export function PortfolioSection() {
           />
         </div>
       </div>
-
-      {/* Service Detail Dialog */}
-      <dialog
-        ref={dialogRef}
-        onClose={() => setSelectedService(null)}
-        onClick={(e) => {
-          if (e.target === dialogRef.current) setSelectedService(null);
-        }}
-        aria-labelledby="service-dialog-title"
-        className="m-auto w-[min(92vw,680px)] rounded-sm border border-border/30 bg-background p-0 text-foreground shadow-2xl"
-      >
-        {selectedService && (
-          <div className="grid grid-cols-1 sm:grid-cols-2">
-            <div className="relative min-h-56 overflow-hidden bg-card">
-              <img
-                src={selectedService.image}
-                alt={selectedService.title}
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-accent/25" />
-            </div>
-            <div className="flex flex-col p-6">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <span className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                    {selectedService.category}
-                  </span>
-                  <h3 id="service-dialog-title" className="mt-1 font-heading text-2xl font-medium">
-                    {selectedService.title}
-                  </h3>
-                  <p className="text-xs text-muted-foreground">{selectedService.subtitle}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedService(null)}
-                  aria-label="Close service details"
-                  className="flex size-8 items-center justify-center border border-border/30 hover:bg-secondary cursor-pointer"
-                >
-                  <Icon icon="lucide:x" className="size-4" />
-                </button>
-              </div>
-
-              <p className="mt-4 text-xs leading-relaxed text-foreground/85">
-                {selectedService.description}
-              </p>
-
-              <div className="mt-5 border-t border-border/20 pt-4">
-                <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground mb-2">
-                  Key Coverage
-                </p>
-                <dl className="space-y-1.5 text-xs">
-                  {selectedService.scope.map((item) => (
-                    <div key={item.label} className="flex justify-between">
-                      <dt className="text-muted-foreground">{item.label}</dt>
-                      <dd className="font-mono font-medium">{item.detail}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-
-              <div className="mt-auto pt-6 flex items-center justify-between gap-3">
-                <a
-                  href="#associates"
-                  onClick={() => setSelectedService(null)}
-                  className="text-xs underline underline-offset-4 text-primary"
-                >
-                  View specialist team
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setSelectedService(null)}
-                  className="bg-primary px-4 py-2 text-xs text-primary-foreground cursor-pointer"
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-      </dialog>
     </section>
   );
 }

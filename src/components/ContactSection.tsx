@@ -7,12 +7,14 @@ interface ContactSectionProps {
   dialogOpen: boolean;
   onOpenDialog: () => void;
   onCloseDialog: () => void;
+  hideBanner?: boolean;
 }
 
 export function ContactSection({
   dialogOpen,
   onOpenDialog,
   onCloseDialog,
+  hideBanner = false,
 }: ContactSectionProps) {
   const [submitted, setSubmitted] = useState(false);
   const [topic, setTopic] = useState("Process Development & Tech Transfer");
@@ -38,11 +40,13 @@ export function ContactSection({
   };
 
   return (
-    <section
-      id="contact"
-      aria-label="Contact"
-      className="relative min-h-[620px] h-[82vh] md:h-[900px] overflow-hidden bg-accent text-foreground"
-    >
+    <>
+      {!hideBanner && (
+        <section
+          id="contact"
+          aria-label="Contact"
+          className="relative min-h-[620px] h-[82vh] md:h-[900px] overflow-hidden bg-accent text-foreground"
+        >
       <img
         src={ASSETS.contactBg}
         alt="Industrial instrumentation and stainless steel piping engineered by Entech Solutions"
@@ -61,8 +65,9 @@ export function ContactSection({
       </h2>
 
       <p className="absolute bottom-28 md:bottom-9 left-6 right-6 md:right-auto max-w-[380px] text-xs leading-[1.5] tracking-[-0.02em]">
-        {COMPANY_INFO.tagline}. Connect with our team in Pune across process chemistry, quality
-        audits, DISH &amp; PESO compliance, environmental clearance, and turnkey engineering.
+        {COMPANY_INFO.tagline}. Connect with our Pune and Thane offices across process chemistry,
+        quality audits, MPCB/CPCB, DISH &amp; PESO compliance, environmental clearance, and turnkey
+        engineering.
       </p>
 
       <button
@@ -73,6 +78,8 @@ export function ContactSection({
         <span>Work with Us</span>
         <LiquidGlassArrow direction="right" size="sm" />
       </button>
+        </section>
+      )}
 
       {/* Work with Us Inquiry Dialog */}
       <dialog
@@ -152,9 +159,10 @@ export function ContactSection({
               >
                 <option>Process Development &amp; Tech Transfer</option>
                 <option>Quality Management &amp; Global Audits</option>
+                <option>MPCB / CPCB (CTE, CTO, CCCR &amp; EPR)</option>
                 <option>DISH &amp; PESO Licensing / HAZOP</option>
-                <option>Environmental Consulting (EC, ETP, LCA)</option>
-                <option>Engineering Design &amp; Turnkey Projects</option>
+                <option>Environmental Consulting (EC, ETP, Rule-9, LCA)</option>
+                <option>Engineering Design &amp; Process Equipment</option>
               </select>
             </div>
 
@@ -218,6 +226,6 @@ export function ContactSection({
           </form>
         )}
       </dialog>
-    </section>
+    </>
   );
 }

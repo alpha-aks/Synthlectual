@@ -145,21 +145,48 @@ dialog::backdrop {
 }
 
 .marquee-track-left {
-  animation: marquee-left 36s linear infinite;
+  animation: marquee-left 72s linear infinite;
 }
 
 .marquee-track-right {
-  animation: marquee-right 40s linear infinite;
+  animation: marquee-right 78s linear infinite;
 }
 
 .marquee-track-slow {
-  animation: marquee-left 44s linear infinite;
+  animation: marquee-left 84s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track-left,
   .marquee-track-right,
-  .marquee-track-slow {
+  .marquee-track-slow,
+  .orb-swirl-slow,
+  .orb-swirl-fast,
+  .orb-swirl-reverse {
     animation: none;
   }
+}
+
+@keyframes orb-spin {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.06);
+  }
+  to {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+.orb-swirl-slow {
+  animation: orb-spin 11s linear infinite;
+}
+
+.orb-swirl-fast {
+  animation: orb-spin 3.4s linear infinite;
+}
+
+.orb-swirl-reverse {
+  animation: orb-spin 15s linear infinite reverse;
 }

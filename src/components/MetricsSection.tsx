@@ -37,9 +37,9 @@ export function MetricsSection() {
         </dl>
 
         <p className="mt-12 lg:mt-auto max-w-[440px] text-[16px] leading-[1.35] tracking-[-0.03em]">
-          Synthlectual Laboratories is a legally registered Indian MSME in Pune, Maharashtra
-          providing integrated professional consulting under one roof—spanning Chemistry &amp;
-          Technology, Quality Audits, Environmental Consulting, DISH &amp; PESO Compliance, Safety,
+          Synthlectual Laboratories is a legally registered Indian MSME with offices in Pune and
+          Thane (W), Maharashtra—providing integrated consulting under one roof across Chemistry &amp;
+          Technology, Quality Audits, MPCB/CPCB, DISH &amp; PESO, Environmental Consulting, Safety,
           and Engineering Design.
         </p>
       </div>

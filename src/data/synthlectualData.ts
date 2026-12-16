@@ -1,11 +1,12 @@
 import heroLabImg from "../assets/hero-lab.jpg";
-import synthlectualLogo from "../assets/synthlectual-logo-light.png";
+import synthlectualLogo from "../assets/synthlectual-logo.png";
 
-// Founder & Associates portraits (extracted from Synthlectual Laboratories deck)
+// Founder & Associates portraits (extracted from Synthlectual Company Profile_New.pdf)
 import kadamImg from "../assets/team/shashikant-kadam.jpg";
 import yadavImg from "../assets/team/rajesh-yadav.jpg";
 import apteImg from "../assets/team/sanjay-apte.jpg";
 import ghangaleImg from "../assets/team/prashant-ghangale.jpg";
+import jagtapImg from "../assets/team/sonal-jagtap.jpg";
 import yewaleImg from "../assets/team/satish-yewale.jpg";
 import kolhekarImg from "../assets/team/vijay-kolhekar.jpg";
 import chaudhariImg from "../assets/team/hitendra-chaudhari.jpg";
@@ -20,19 +21,40 @@ import siteCleanroomImg from "../assets/sites/site-cleanroom.jpg";
 import siteInstrumentationImg from "../assets/sites/site-instrumentation.jpg";
 import envSoilCycleImg from "../assets/sites/env-soil-cycle.jpg";
 
-// Client Logos
+// Client Logos (33 exact logos from Synthlectual Company Profile_New.pptx Slides 12 & 13)
 import piramalLogo from "../assets/clients/piramal.jpg";
 import polypeptideLogo from "../assets/clients/polypeptide.png";
 import arabApiLogo from "../assets/clients/arab-api.jpg";
+import mankindLogo from "../assets/clients/mankind.png";
 import balajiLogo from "../assets/clients/balaji.jpg";
+import charmsChemLogo from "../assets/clients/charms-chem.jpg";
+import lapaLogo from "../assets/clients/lapa.png";
+import dkPharmachemLogo from "../assets/clients/dk-pharmachem.png";
+import dkPharmaTechLogo from "../assets/clients/dk-pharma-tech.jpg";
+import suryaLogo from "../assets/clients/surya.jpg";
+import rathiDyeChemLogo from "../assets/clients/rathi-dye-chem.jpg";
+import galaxyLogo from "../assets/clients/galaxy.png";
+import khandelwalLogo from "../assets/clients/khandelwal.jpg";
+import bhushilpaLogo from "../assets/clients/bhushilpa.jpg";
+import yenkyLogo from "../assets/clients/yenky.png";
+import elppeLogo from "../assets/clients/elppe.jpg";
+import innovaLogo from "../assets/clients/innova.png";
+import neowiseLogo from "../assets/clients/neowise.jpg";
+import viswaLogo from "../assets/clients/viswa.png";
 import olonLogo from "../assets/clients/olon.jpg";
 import dkBiopharmaLogo from "../assets/clients/dk-biopharma.jpg";
 import sagittaLogo from "../assets/clients/sagitta.png";
 import ecogreenLogo from "../assets/clients/ecogreen.png";
-import dkPharmachemLogo from "../assets/clients/dk-pharmachem.png";
-import galaxyLogo from "../assets/clients/galaxy.png";
 import soujanyaLogo from "../assets/clients/soujanya.png";
-import viswaLogo from "../assets/clients/viswa.png";
+import svgLifeSciencesLogo from "../assets/clients/svg-lifesciences.png";
+import duOrganicsLogo from "../assets/clients/du-organics.png";
+import sudarshanPharmaLogo from "../assets/clients/sudarshan-pharma.png";
+import mvlMedisynthLogo from "../assets/clients/mvl-medisynth.png";
+import aquilaLogo from "../assets/clients/aquila.png";
+import aristaChemicalsLogo from "../assets/clients/arista-chemicals.png";
+import earthchemLogo from "../assets/clients/earthchem.jpg";
+import sarveshLifeSciencesLogo from "../assets/clients/sarvesh-lifesciences.png";
+import dashaLogo from "../assets/clients/dasha.jpg";
 
 export interface ServiceItem {
   id: string;
@@ -49,7 +71,7 @@ export interface AssociateProfile {
   role: string;
   department: string;
   experience: string;
-  photo: string;
+  photo?: string;
   highlights: string[];
 }
 
@@ -70,7 +92,7 @@ export interface AssociateDivision {
 export interface ClientItem {
   name: string;
   logo: string;
-  gridClass: string;
+  gridClass?: string;
 }
 
 export interface ExecutedProject {
@@ -113,27 +135,39 @@ export const ASSETS = {
 export const COMPANY_INFO = {
   name: "Synthlectual Laboratories",
   tagline: "Chemistry, Statutory, Regulatory, Safety & Environment goes hand in hand",
-  address: "Pune, Maharashtra, India, 411041",
+  address: "Pune & Thane, Maharashtra, India",
   phone: "+91 85111 20808",
-  emails: [
-    { label: "General & Consulting", address: "synthlectual@gmail.com" },
-    { label: "Founder & CEO", address: "ceo@synthlectual.com" },
-    { label: "Quality & Regulatory Audits", address: "quality@synthlectual.com" },
-    { label: "DISH & PESO Compliance", address: "peso@synthlectual.com" },
-    { label: "Environmental Consulting", address: "environmental@synthlectual.com" },
+  email: "synthlectual@gmail.com",
+  offices: [
+    {
+      name: "Pune Office",
+      contactPerson: "Dr. Shashikant V. Kadam, Ph.D",
+      address:
+        "RH-1, Shivganga Heights, S. No.21, Dhayari Phata, Sinhgad Road, Pune, Maharashtra, India, 411041",
+      phone: "+91 85111 20808",
+      email: "synthlectual@gmail.com",
+    },
+    {
+      name: "Thane Office",
+      contactPerson: "C/O-Pristine Environmental Solutions",
+      address:
+        "B/B -202, Regal Plaza, Opp. Hiranandani Meadows, Lokpuram, Thane (W), India, 400610",
+      phone: "+91 85111 20808",
+      email: "synthlectual@gmail.com",
+    },
   ],
   legal: [
     { label: "Reg. Name", value: "Synthlectual Laboratories" },
     { label: "GST No.", value: "27ABQPK5020K1ZG" },
     { label: "UDYAM REG. No.", value: "UDYAM-MH-26-0826414" },
-    { label: "Category", value: "Indian MSME" },
+    { label: "Category", value: "MSME" },
     { label: "Enrolment Certificate No.", value: "99495013730P" },
-    { label: "Reg. Certificate / Receipt No.", value: "2531000319616634" },
+    { label: "Reg. Certificate / Intimation Receipt No.", value: "2531000319616634" },
   ],
   vision:
-    'To solve The Mystery of "Chemistry, Environmental & Regulatory Complications" through a strong knowledge of Chemical Processes, The Best Environmental Impact Assessment Model, Regulatory Expertise, Safety Practices, & Engineering Designs for reducing the damage to environment, human being, & economy ensuring the growth industrial sector.',
+    'To solve The Mystery of "Chemical, Environmental & Regulatory Complications" through a strong knowledge of Chemical Processes, The Best Environmental Impact Assessment Model, Regulatory Expertise, Safety Practices, & Engineering Designs for reducing the damage to environment, human being, & economy ensuring the growth of industrial sector.',
   mission:
-    "To empower the manufacturing industry sector by offering services such as Chemical Technologies, Quality Management Audit Support, DISH & PESO Approval, Environmental Clearance, State Pollution Control support, Effluent Treatment Techniques, Engineering and improve the ways of working through continuous optimization.",
+    "To empower the manufacturing industry sector by offering services such as Chemical Technologies, Quality Management Audit Support, DISH & PESO Approval, Environmental Clearance, State Pollution Control support, Central Pollution Control Board, Sewage & Effluent Treatment Techniques, Engineering Design Consulting and improve the ways of working through continuous optimization.",
   strengths: [
     "Skilled Team",
     "Efficient processes",
@@ -162,7 +196,7 @@ export const pillars: Pillar[] = [
     label: "Chemistry & Technology",
     keyword: "chemistry",
     detail:
-      "API Process Development, Scale-up, Commercialization, Technology Transfer, Cost Optimization, Raw Material Sourcing, and 11 process patents backed by QbD & VSM.",
+      "R&D & Technology Transfer for APIs, Intermediates & Chemicals, Scale-up, Commercialization, Cost Reduction, Raw Material Sourcing, and 11 process patents backed by QbD & VSM.",
   },
   {
     key: "mfg",
@@ -170,7 +204,7 @@ export const pillars: Pillar[] = [
     label: "Quality, Statutory & Environment",
     keyword: "compliance",
     detail:
-      "Global cGMP/ISO 9001/17025 Quality Audits (USFDA, EDQM, EUGMP, TGA, MHRA, WHO), DISH & PESO Approvals, Environmental Clearance, ETP/STP, LCA & Carbon/Water Footprint.",
+      "Global cGMP/ISO 9001/17025 Quality Audits (USFDA, EDQM, EUGMP, TGA, MHRA, WHO), MPCB & CPCB (CTE, CTO, CCCR & EPR), DISH & PESO Approvals, Environmental Clearance, ETP/STP, Rule-9, LCA & Carbon/Water Footprint.",
   },
   {
     key: "com",
@@ -178,7 +212,7 @@ export const pillars: Pillar[] = [
     label: "Engineering Consulting",
     keyword: "engineering",
     detail:
-      "HVAC, MEP, Clean Room Design, Process Instrumentation, Automation, Electrical Systems, Architecture, and Turnkey Greenfield Projects with Entech Solutions.",
+      "HVAC, MEP, Automation, Turnkey Projects, Process Equipment Design & Fabrication, Clean Room Design, Instrumentation, Electrical Systems & Architecture with Entech Solutions.",
   },
 ];
 
@@ -210,22 +244,61 @@ export const services: ServiceItem[] = [
     image: heroLabImg,
   },
   {
+    id: "mpcb-cpcb",
+    category: "Pollution Control",
+    title: "MPCB & CPCB",
+    subtitle: "CTE, CTO, CCCR & EPR (Extended Producer Responsibility)",
+    description:
+      "Guided by a senior-most retired MPCB Officer on board with Synthlectual Labs—supporting State Pollution Control Board (MPCB) and Central Pollution Control Board (CPCB) permissions including CTE, CTO, CCCR, and EPR within clear timelines.",
+    scope: [
+      { label: "Boards", detail: "MPCB · CPCB" },
+      { label: "Permissions", detail: "CTE · CTO · CCCR · EPR" },
+    ],
+    image: envSoilCycleImg,
+  },
+  {
+    id: "dish-peso-approval",
+    category: "Statutory Liaison",
+    title: "DISH & PESO Approval / License",
+    subtitle: "Plan Approval, PESO License, Amendment & Renewal",
+    description:
+      "Complete statutory liaison and execution with DISH and PESO authorities—plan approvals, petroleum/solvent Class-A, B & C and gas storage licenses, amendments, renewals, and local authority NOCs (Fire, Tree, Drainage, MSEDCL, PWD, Forest, Highway).",
+    scope: [
+      { label: "Authorities", detail: "DISH · PESO · Local NOCs" },
+      { label: "Scope", detail: "Approval · Amendment · Renewal" },
+    ],
+    image: siteMasterplanImg,
+  },
+  {
+    id: "environmental-consulting",
+    category: "Sustainability",
+    title: "Environmental Consulting",
+    subtitle: "EC, NIPL, ETP, STP, EPR, Rule-9 & Footprint",
+    description:
+      "Environmental Clearance (EC), NIPL, ETP & STP turnkey schemes, EPR, Rule-9 (HW & Other waste), Forest Distance Certificate, CGWA permission, ASHRAE Energy Audits, ISO 14064 Corporate Carbon Accounting, Carbon & Water Footprint, and LCA.",
+    scope: [
+      { label: "Clearances", detail: "EC · NIPL · Rule-9 · EPR" },
+      { label: "Studies", detail: "Carbon & Water Footprint · LCA" },
+    ],
+    image: envSoilCycleImg,
+  },
+  {
     id: "tech-transfer",
     category: "Process Chemistry",
-    title: "Technology Transfer",
-    subtitle: "Process Development & Cost Reduction",
+    title: "R&D & Technology Transfer",
+    subtitle: "Process Development & Cost Reduction for APIs, Intermediates & Chemicals",
     description:
-      "API and intermediate process development, scale-up, troubleshooting, and cost optimization across all markets using Quality by Design (QbD), Value Stream Mapping (VSM), and the Unique Stretching Experiment approach.",
+      "Process development, scale-up, commercialization, technology transfer, troubleshooting, and cost reduction for APIs, intermediates, and chemicals across all markets using QbD, Value Stream Mapping (VSM), and 11 process patents.",
     scope: [
       { label: "Patents", detail: "11 Process Patents" },
-      { label: "Method", detail: "QbD · VSM" },
+      { label: "Markets", detail: "APIs · Intermediates · Chemicals" },
     ],
     image: siteReactorsImg,
   },
   {
     id: "sourcing",
     category: "Supply Chain",
-    title: "Raw Materials Sourcing",
+    title: "Sourcing",
     subtitle: "Raw Materials Sourcing & Supply",
     description:
       "Strategic qualification and reliable sourcing of APIs, intermediates, and specialty chemical raw materials backed by regulatory audit vetting and vendor quality evaluation.",
@@ -236,54 +309,15 @@ export const services: ServiceItem[] = [
     image: siteInstrumentationImg,
   },
   {
-    id: "dish-approval",
-    category: "Statutory Liaison",
-    title: "DISH Approval",
-    subtitle: "Directorate of Industrial Safety & Health",
-    description:
-      "Complete statutory liaison, plan approvals, factory licensing, and regulatory execution with DISH authorities, backed by 30+ years of senior advisory and execution experience.",
-    scope: [
-      { label: "Authority", detail: "DISH India" },
-      { label: "Track Record", detail: "30+ Yrs Liaison" },
-    ],
-    image: siteMasterplanImg,
-  },
-  {
-    id: "peso-license",
-    category: "Explosives & Safety",
-    title: "PESO License",
-    subtitle: "Petroleum & Explosives Safety Organization",
-    description:
-      "End-to-end documentation, layout compliance, licensing, and execution with PESO authorities for tank farms, solvent storage, and hazardous chemical installations.",
-    scope: [
-      { label: "Authority", detail: "PESO Licensing" },
-      { label: "Execution", detail: "Turnkey Approvals" },
-    ],
-    image: siteInstrumentationImg,
-  },
-  {
-    id: "environmental-consulting",
-    category: "Sustainability",
-    title: "Environmental Consulting",
-    subtitle: "EC, NIPL, ETP, STP, Carbon & Water Footprint",
-    description:
-      "Environmental Clearance (EC) across API-Pharma, Agro-Chem, Dyes, Sugar/Distillery, Thermal & Mining; Consent to Establish/Operate; ETP & STP turnkey design; CGWA permission; ASHRAE energy audits; ISO 14064 carbon accounting & LCA.",
-    scope: [
-      { label: "Accreditation", detail: "QCI EIA Coordinator" },
-      { label: "Standards", detail: "ISO 14064 · ASHRAE" },
-    ],
-    image: envSoilCycleImg,
-  },
-  {
     id: "factory-act-audits",
     category: "Industrial Safety",
-    title: "Factory's Act-1948 Audits",
-    subtitle: "Safety, HAZOP, HIRA & Risk Assessment",
+    title: "Audits under Factory's Act-1948",
+    subtitle: "Safety, HAZOP, HIRA, Risk Assessment & Emergency Plans",
     description:
       "Comprehensive statutory safety audits under the Factories Act 1948, including HAZOP studies, HIRA, Chemical Compatibility Reports, Risk Assessment, and On-site & Off-site Emergency Plans.",
     scope: [
-      { label: "Studies", detail: "HAZOP · HIRA" },
-      { label: "Emergency", detail: "On/Off-site Plans" },
+      { label: "Studies", detail: "HAZOP · HIRA · Risk" },
+      { label: "Emergency", detail: "On-site & Off-site Plans" },
     ],
     image: siteReactorsImg,
   },
@@ -291,12 +325,12 @@ export const services: ServiceItem[] = [
     id: "engineering-design",
     category: "Turnkey Plants",
     title: "Engineering Design",
-    subtitle: "HVAC, MEP, Automation & Turnkey Projects",
+    subtitle: "HVAC, MEP, Automation, Turnkey Projects & Process Equipment",
     description:
-      "Multidisciplinary engineering consulting covering mechanical, HVAC, utility design, clean rooms, electrical systems, instrumentation, architecture, BOQs, statutory drawings, and greenfield plant execution.",
+      "Multidisciplinary engineering consulting covering mechanical, HVAC, MEP, automation, clean room design, process equipment design & fabrication, instrumentation, electrical systems, architecture, BOQs, and turnkey greenfield execution.",
     scope: [
-      { label: "Partner", detail: "Entech Solutions" },
-      { label: "Scope", detail: "Clean Room · MEP" },
+      { label: "Scope", detail: "HVAC · MEP · Automation" },
+      { label: "Equipment", detail: "Design & Fabrication" },
     ],
     image: siteCleanroomImg,
   },
@@ -308,13 +342,13 @@ export const metrics: MetricItem[] = [
   { value: "100+", label: "Global quality audits conducted" },
   { value: "30+ Yrs", label: "DISH & PESO liaison expertise" },
   { value: "33+ Yrs", label: "Greenfield plant & tech transfer" },
-  { value: "14+", label: "Senior associates & specialists" },
+  { value: "16+", label: "Senior associates & specialists" },
 ];
 
 export const founderProfile: AssociateProfile = {
   name: "Dr. Shashikant Kadam, Ph.D.",
   role: "Founder & CEO – Synthlectual Laboratories · Sr. Director – MSM Process Solutions Pvt. Ltd. · Director Business Development – Entech Solutions",
-  department: "Chemical Process Development, Technology Transfer & Environmental Consulting",
+  department: "Process Development, Technology Transfer & Environmental Consulting",
   experience: "25+ Years",
   photo: kadamImg,
   highlights: [
@@ -361,36 +395,58 @@ export const associateDivisions: AssociateDivision[] = [
     ],
   },
   {
-    id: "dish-peso",
-    division: "DISH, PESO Consulting & Liaison",
-    leadSummary: "Mr. Sanjay Apte & Mr. Prashant Ghangale",
+    id: "mpcb-dish-peso",
+    division: "MPCB/CPCB, DISH, PESO Consulting & Liaison",
+    leadSummary: "Retd. MPCB Officer, Sanjay Apte, Prashant Ghangale & Sonal Jagtap",
     experienceTag: "30+ Years",
-    focus: "DISH/PESO Liaison, Licensing, HAZOP & HIRA",
+    focus: "MPCB/CPCB (CTE/CTO/EPR), DISH/PESO, Local NOCs & HAZOP",
     summaryNote:
-      "Dedicated statutory liaison and licensing execution team handling DISH & PESO authorities, safety audits, HAZOP, HIRA, and statutory compliance.",
+      "Dedicated statutory & pollution control liaison team handling MPCB/CPCB permissions (CTE, CTO, CCCR & EPR), DISH & PESO licensing, local authority NOCs, safety audits, HAZOP, and HIRA.",
     associates: [
       {
+        name: "Retd. MPCB Officer",
+        role: "Senior Advisor — State & Central Pollution Control Board Permissions",
+        department: "MPCB & CPCB Advisory (Associated with Synthlectual since 2026)",
+        experience: "Senior Retired Officer",
+        highlights: [
+          "Senior-most retired Maharashtra Pollution Control Board (MPCB) Officer on board with Synthlectual Labs.",
+          "Guides industrial clients on State Pollution Control & Central Pollution Control permissions (CTE, CTO, CCCR & EPR etc.) with complete clarity and timeline adherence.",
+        ],
+      },
+      {
         name: "Mr. Sanjay Apte",
-        role: "Senior Consultant — DISH / PESO Liaison",
-        department: "DISH & PESO Authorities & Statutory Liaison",
+        role: "Senior Consultant — DISH, PESO Liaison",
+        department: "DISH & PESO Authorities (Associated with Synthlectual since 2021)",
         experience: "30 Years",
         photo: apteImg,
         highlights: [
           "30 years of experience (15 years professional + 15 years freelance) dealing directly with DISH and PESO authorities.",
-          "Guides industrial organizations on best & safe practices, statutory requirements, rules & regulations, and authority liaison.",
-          "Associated with Synthlectual Laboratories as Senior Consultant for the past 5 years.",
+          "Guides industry on best & safe practices, statutory requirements, rules & regulations, and authority liaison.",
+          "Associated with Synthlectual Labs as Senior Consultant since 2021.",
         ],
       },
       {
         name: "Mr. Prashant Ghangale",
-        role: "Execution Expert — DISH / PESO Execution",
-        department: "DISH & PESO Licensing, Safety Audit, HAZOP & HIRA",
+        role: "Execution Expert — PESO Execution",
+        department: "DISH & PESO License, Safety Audit, HAZOP & HIRA (Since 2023)",
         experience: "10+ Years",
         photo: ghangaleImg,
         highlights: [
           "Proven track record in executing DISH & PESO licenses, Safety Audits, HAZOP, and HIRA studies.",
-          "10+ years of professional experience including 5+ years working closely with DISH and PESO authorities.",
-          "Associated with Synthlectual Laboratories as Execution Expert for the past 5 years.",
+          "10+ years of professional experience including 5+ years working directly with DISH and PESO authorities.",
+          "Associated with Synthlectual Labs as Execution Expert since 2023.",
+        ],
+      },
+      {
+        name: "Mr. Sonal Jagtap",
+        role: "Specialist — Liaison & Local Assistance",
+        department: "Petroleum Storage, PESO & Local Authority NOCs (Since 2022)",
+        experience: "PESO & Local NOCs",
+        photo: jagtapImg,
+        highlights: [
+          "Petroleum Product Storage Permissions for Class-A, B & C Solvents including various Gas storages and PESO permissions.",
+          "Secures NOCs from local authorities: Fire Department, Tree, Storm Water, Drainage, Health, MSEDCL, PWD, Gram Panchayat, Irrigation, Forest, and Highway authorities.",
+          "Associated with Synthlectual Labs since 2022.",
         ],
       },
     ],
@@ -398,14 +454,14 @@ export const associateDivisions: AssociateDivision[] = [
   {
     id: "environmental",
     division: "Environmental Consulting (Universe Enviro)",
-    leadSummary: "Dr. Adhikrao (Satish) Yewale, Ph.D. + 9 Staff",
+    leadSummary: "Dr. Adhikrao Yewale, Ph.D. + 9 Staff",
     experienceTag: "20+ Years",
     focus: "EIA, EC, ETP/STP, Consent, CGWA, Carbon & LCA",
     summaryNote:
       "9-member environmental consulting practice founded by Dr. Adhikrao Yewale (Universe Enviro, est. 2017) under the ethos 'Growing in the Soil and giving back to Soil'.",
     associates: [
       {
-        name: "Dr. Adhikrao (Satish) Yewale, Ph.D.",
+        name: "Dr. Adhikrao Yewale, Ph.D.",
         role: "Sr. Director — Environmental Consulting (Founder, Universe Enviro)",
         department: "M.Sc. Envi. Sc., Ph.D. · QCI Accredited EIA Coordinator",
         experience: "20 Years",
@@ -445,7 +501,7 @@ export const associateDivisions: AssociateDivision[] = [
     experienceTag: "Up to 33 Years",
     focus: "HVAC, MEP, Process Plant, Electrical & Architecture",
     summaryNote:
-      "Multidisciplinary engineering design and turnkey plant execution team delivering clean rooms, instrumentation, utilities, electrical systems, and architectural engineering.",
+      "Multidisciplinary engineering design and turnkey plant execution team delivering clean rooms, process equipment design & fabrication, instrumentation, utilities, electrical systems, and architectural engineering.",
     associates: [
       {
         name: "Mr. Vijay Kolhekar",
@@ -513,54 +569,42 @@ export const associateDivisions: AssociateDivision[] = [
 ];
 
 export const clients: ClientItem[] = [
-  { name: "Piramal Pharma Limited", logo: piramalLogo, gridClass: "lg:col-start-1 lg:row-start-1" },
-  { name: "PolyPeptide", logo: polypeptideLogo, gridClass: "lg:col-start-2 lg:row-start-1" },
-  { name: "Arab API", logo: arabApiLogo, gridClass: "lg:col-start-3 lg:row-start-1" },
-  { name: "Balaji Amines Ltd.", logo: balajiLogo, gridClass: "lg:col-start-4 lg:row-start-1" },
-  { name: "Olon", logo: olonLogo, gridClass: "lg:col-start-1 lg:row-start-2" },
-  { name: "DK Bio Pharma", logo: dkBiopharmaLogo, gridClass: "lg:col-start-2 lg:row-start-2" },
-  { name: "Sagitta Private Limited", logo: sagittaLogo, gridClass: "lg:col-start-3 lg:row-start-2" },
-  { name: "Eco Green Industries", logo: ecogreenLogo, gridClass: "lg:col-start-4 lg:row-start-2" },
-  { name: "D.K. Pharmachem Pvt. Ltd.", logo: dkPharmachemLogo, gridClass: "lg:col-start-1 lg:row-start-3" },
-  { name: "Galaxy Laboratories", logo: galaxyLogo, gridClass: "lg:col-start-2 lg:row-start-3" },
-  { name: "Soujanya Life Sciences", logo: soujanyaLogo, gridClass: "lg:col-start-3 lg:row-start-3" },
+  { name: "Piramal Pharma Limited", logo: piramalLogo },
+  { name: "PolyPeptide", logo: polypeptideLogo },
+  { name: "Arab API", logo: arabApiLogo },
+  { name: "Mankind", logo: mankindLogo },
+  { name: "Balaji Amines Ltd.", logo: balajiLogo },
+  { name: "Charms Chem", logo: charmsChemLogo },
+  { name: "LAPA", logo: lapaLogo },
+  { name: "D.K. Pharmachem Pvt. Ltd.", logo: dkPharmachemLogo },
+  { name: "DK Pharma Tech Pvt Ltd", logo: dkPharmaTechLogo },
+  { name: "Surya", logo: suryaLogo },
+  { name: "Rathi Dye Chem Ltd.", logo: rathiDyeChemLogo },
+  { name: "Galaxy Laboratories Private Limited", logo: galaxyLogo },
+  { name: "Khandelwal Laboratories Pvt. Ltd.", logo: khandelwalLogo },
+  { name: "Bhushilpa", logo: bhushilpaLogo },
+  { name: "Yenky Multiple Nutrients Pvt. Ltd.", logo: yenkyLogo },
+  { name: "Elppe", logo: elppeLogo },
+  { name: "Innova Pharmactive Pvt. Ltd.", logo: innovaLogo },
+  { name: "Neowise Life Sciences", logo: neowiseLogo },
+  { name: "Viswa", logo: viswaLogo },
+  { name: "Olon", logo: olonLogo },
+  { name: "DK Bio Pharma", logo: dkBiopharmaLogo },
+  { name: "Sagitta Private Limited", logo: sagittaLogo },
+  { name: "Eco Green Industries Pvt. Ltd.", logo: ecogreenLogo },
+  { name: "Soujanya Life Sciences", logo: soujanyaLogo },
+  { name: "SVG Life Sciences", logo: svgLifeSciencesLogo },
+  { name: "DU Organics Pvt. Ltd.", logo: duOrganicsLogo },
+  { name: "Sudarshan Pharma", logo: sudarshanPharmaLogo },
+  { name: "MVL Medisynth Pvt. Ltd.", logo: mvlMedisynthLogo },
+  { name: "Aquila", logo: aquilaLogo },
+  { name: "Arista Chemicals", logo: aristaChemicalsLogo },
+  { name: "Earthchem Laboratories Private Limited", logo: earthchemLogo },
+  { name: "Sarvesh Life Sciences Pvt. Ltd.", logo: sarveshLifeSciencesLogo },
+  { name: "Dasha", logo: dashaLogo },
 ];
 
-export const allClientNames = [
-  "Piramal Pharma Limited",
-  "PolyPeptide",
-  "Arab API",
-  "Mankind",
-  "Balaji Amines Ltd.",
-  "Charms Chem",
-  "LAPA",
-  "D.K. Pharmachem Pvt. Ltd.",
-  "DK Pharma Tech Pvt Ltd",
-  "Surya",
-  "Rathi Dye Chem Ltd.",
-  "Galaxy Laboratories Private Limited",
-  "Khandelwal Laboratories Pvt. Ltd.",
-  "Bhushilpa",
-  "Yenky Multiple Nutrients Pvt. Ltd.",
-  "Elppe",
-  "Innova Pharmactive Pvt. Ltd.",
-  "Neowise Life Sciences",
-  "Viswa",
-  "Olon",
-  "DK Bio Pharma",
-  "Sagitta Private Limited",
-  "Eco Green Industries Pvt. Ltd.",
-  "Soujanya Life Sciences",
-  "SVG Life Sciences",
-  "DU Organics Pvt. Ltd.",
-  "Sudarshan Pharma",
-  "MVL Medisynth Pvt. Ltd.",
-  "Aquila",
-  "Arista Chemicals",
-  "Earthchem Laboratories Private Limited",
-  "Sarvesh Life Sciences Pvt. Ltd.",
-  "Dasha",
-];
+export const allClientNames = clients.map((client) => client.name);
 
 export const executedProjects: ExecutedProject[] = [
   {
@@ -610,7 +654,7 @@ export const executedProjects: ExecutedProject[] = [
   },
 ];
 
-export const additionalClientLogo = viswaLogo;
+
 
 export const faqTabs: { id: FaqCategory; label: string }[] = [
   { id: "overview", label: "Overview" },
@@ -624,29 +668,30 @@ export const faqs: Record<FaqCategory, FaqItem[]> = {
     {
       question: "What is Synthlectual Laboratories?",
       paragraphs: [
-        "Synthlectual Laboratories is a legally registered Indian MSME based in Pune, Maharashtra (411041), providing integrated professional consulting services under one roof.",
-        "Our expertise spans Chemistry & Technology, Quality Management and Quality Audits, Environmental Consulting, Statutory Compliance, Safety, and Engineering Consulting.",
+        "Synthlectual Laboratories is a legally registered Indian MSME with offices in Pune and Thane (W), Maharashtra, providing integrated professional consulting services under one roof.",
+        "Our expertise spans Chemistry & Technology, Quality Management and Quality Audits, Environmental Consulting, MPCB/CPCB, DISH/PESO Statutory Compliance, Safety, and Engineering Design Consulting.",
       ],
+    },
+    {
+      question: "Where are Synthlectual Laboratories' offices located?",
+      paragraphs: [
+        "Pune Office: Dr. Shashikant V. Kadam, Ph.D — RH-1, Shivganga Heights, S. No.21, Dhayari Phata, Sinhgad Road, Pune, Maharashtra, India, 411041.",
+        "Thane Office: C/O-Pristine Environmental Solutions, B/B -202, Regal Plaza, Opp. Hiranandani Meadows, Lokpuram, Thane (W), India, 400610.",
+      ],
+      link: { label: "Email synthlectual@gmail.com", href: "mailto:synthlectual@gmail.com" },
     },
     {
       question: "What are Synthlectual Laboratories' legal & MSME registration details?",
       paragraphs: [
-        "Registered Name: Synthlectual Laboratories (Category: Indian MSME).",
+        "Registered Name: Synthlectual Laboratories (Category: MSME).",
         "GST No.: 27ABQPK5020K1ZG · UDYAM Reg. No.: UDYAM-MH-26-0826414 · Enrolment Certificate No.: 99495013730P · Reg. Certificate / Intimation Receipt No.: 2531000319616634.",
       ],
     },
     {
       question: "Who founded Synthlectual Laboratories?",
       paragraphs: [
-        "Synthlectual Laboratories was founded by Dr. Shashikant Kadam (Ph.D. in Chemistry, Shivaji University, Kolhapur), who serves as CEO and brings 25+ years of API process development, scale-up, tech transfer, and 11 process patents.",
+        "Synthlectual Laboratories was founded by Dr. Shashikant Kadam (Ph.D. in Chemistry, Shivaji University, Kolhapur), who serves as Founder & CEO and brings 25+ years of API process development, scale-up, tech transfer, and 11 process patents.",
       ],
-    },
-    {
-      question: "Which industrial sectors does Synthlectual serve?",
-      paragraphs: [
-        "We support API & fine chemicals, pharmaceutical formulations, biotech, agrochemicals, dyes & intermediates, sugar & distilleries, thermal power, mining, and industrial construction sectors.",
-      ],
-      link: { label: "Explore Services & Capabilities", href: "#portfolio" },
     },
   ],
   quality: [
@@ -656,40 +701,26 @@ export const faqs: Record<FaqCategory, FaqItem[]> = {
         "Led by Sr. Director Mr. Rajesh Yadav (25+ years), our Quality Management team supports USFDA, EDQM, EUGMP, TGA, MHRA, WHO, ISO 9001, and ISO 17025 readiness and gap analysis.",
         "Mr. Yadav has conducted 100+ external audits across India, China, Italy, Europe, US, Canada, Mexico, Japan (PMDA), Korea, and Africa.",
       ],
-      link: { label: "Email quality@synthlectual.com", href: "mailto:quality@synthlectual.com" },
     },
     {
-      question: "What QMS and Data Integrity services do you provide?",
+      question: "What MPCB, CPCB, DISH & PESO statutory services do you provide?",
       paragraphs: [
-        "Implementation of QMS, Data Integrity & traceability, Data Governance, Computer System Validation (CSV), cGMP/cGLP training, and investigation/CAPA handling for OOS, Deviation, OOT, Incidents, and Change Control.",
+        "Our MPCB/CPCB, DISH & PESO team—including a Senior Retired MPCB Officer (since 2026), Mr. Sanjay Apte (30 yrs), Mr. Prashant Ghangale (10+ yrs), and Mr. Sonal Jagtap (since 2022)—handles CTE, CTO, CCCR, EPR, plan approvals, Class-A/B/C solvent & gas storage licenses, amendments, renewals, safety audits, HAZOP, HIRA, and local authority NOCs.",
       ],
-    },
-    {
-      question: "How do you handle DISH & PESO statutory approvals?",
-      paragraphs: [
-        "Senior Consultant Mr. Sanjay Apte (30 years experience) and Execution Expert Mr. Prashant Ghangale (10+ years experience) handle DISH & PESO liaison, licensing, safety audits under the Factories Act 1948, HAZOP, and HIRA.",
-      ],
-      link: { label: "Email peso@synthlectual.com", href: "mailto:peso@synthlectual.com" },
+      link: { label: "Meet our Statutory & Liaison Team", href: "#associates" },
     },
   ],
   environment: [
     {
-      question: "What sectors are covered under Environmental Clearance (EC)?",
+      question: "What sectors and clearances are covered under Environmental Consulting?",
       paragraphs: [
-        "We deliver EC consulting for API-Pharma, Agro-Chem, Dyes & Intermediates, Fine & Specialty Chemicals, Sugar, Distillery & Co-generation, Thermal Power Plants, and Mining / Road / Building Construction.",
-      ],
-      link: { label: "Email environmental@synthlectual.com", href: "mailto:environmental@synthlectual.com" },
-    },
-    {
-      question: "Do you provide turnkey ETP, STP, and Pollution Control support?",
-      paragraphs: [
-        "Yes. Through Universe Enviro (led by QCI Accredited EIA Coordinator Dr. Adhikrao Yewale), we provide Consent to Establish & Consent to Operate work, ETP schemes & turnkey contracts, STP units, CGWA permissions, and rainwater harvesting.",
+        "We deliver EC, NIPL, ETP, STP, EPR, Rule-9 (HW & Other waste), and Forest Distance Certificates across API-Pharma, Agro-Chem, Dyes & Intermediates, Fine & Specialty Chemicals, Sugar/Distillery/Co-gen, Thermal Power, and Mining/Road/Building Construction.",
       ],
     },
     {
-      question: "Do you conduct Carbon Footprint, Water Footprint, and LCA studies?",
+      question: "Do you provide turnkey ETP, STP, and Carbon / Water Footprint studies?",
       paragraphs: [
-        "Yes. We conduct Corporate Carbon Accounting (ISO 14064), Life Cycle Assessment (LCA) studies/reports, Water & Carbon Footprint assessments, and Comprehensive Energy Audits (ASHRAE Standard).",
+        "Yes. Through Universe Enviro (led by QCI Accredited EIA Coordinator Dr. Adhikrao Yewale), we provide turnkey ETP & STP schemes, Consent to Establish & Operate, CGWA permissions, Corporate Carbon Accounting (ISO 14064), LCA studies, ASHRAE Energy Audits, and Water/Carbon Footprint reports.",
       ],
     },
   ],
@@ -701,9 +732,9 @@ export const faqs: Record<FaqCategory, FaqItem[]> = {
       ],
     },
     {
-      question: "Can Synthlectual support greenfield turnkey plant setup?",
+      question: "Can Synthlectual support process equipment design & turnkey greenfield plants?",
       paragraphs: [
-        "Yes. From process technology transfer and greenfield plant design to statutory drawings, BOQs, clean room design, MEP, instrumentation, automation, testing, commissioning, and validation.",
+        "Yes. From R&D technology transfer and greenfield plant design to Process Equipment Design & Fabrication, statutory drawings, BOQs, clean room design, MEP, HVAC, automation, instrumentation, testing, commissioning, and validation.",
       ],
       link: { label: "View Engineering Associates", href: "#associates" },
     },

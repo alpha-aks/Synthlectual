@@ -3,7 +3,11 @@ import { Icon } from "@iconify/react";
 import { COMPANY_INFO } from "../data/synthlectualData";
 import { BrandLogo } from "./BrandLogo";
 
-export function FooterSection() {
+interface FooterSectionProps {
+  onNavigate?: (to: string) => void;
+}
+
+export function FooterSection({ onNavigate }: FooterSectionProps) {
   const [cookieDialogOpen, setCookieDialogOpen] = useState(false);
   const [analyticsEnabled, setAnalyticsEnabled] = useState(() => {
     try {
@@ -38,8 +42,18 @@ export function FooterSection() {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-8">
           <div className="sm:col-span-2 md:col-span-3">
-            <a href="#flow" aria-label="Synthlectual home" className="inline-block">
-              <BrandLogo className="w-40 md:w-44" />
+            <a
+              href="/"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate("/");
+                }
+              }}
+              aria-label="Synthlectual home"
+              className="inline-block"
+            >
+              <BrandLogo onDark className="w-40 md:w-44" />
             </a>
           </div>
 
@@ -47,33 +61,52 @@ export function FooterSection() {
             <p className="mb-3 text-[8px] uppercase tracking-[0.2em] text-muted-foreground">
               Explore
             </p>
-            <a href="#about" className="hover:underline">About</a>
-            <a href="#portfolio" className="hover:underline">Services</a>
-            <a href="#associates" className="hover:underline">Associates</a>
-            <a href="#clients" className="hover:underline">Clients</a>
-            <a href="#news" className="hover:underline">Executed Sites</a>
-            <a href="#faq" className="hover:underline">FAQ</a>
-          </nav>
-
-          <nav aria-label="Department Emails" className="flex flex-col gap-1.5 text-xs leading-4 min-w-0">
-            <p className="mb-2 text-[8px] uppercase tracking-[0.2em] text-muted-foreground">
-              Departments
-            </p>
-            {COMPANY_INFO.emails.map((desk) => (
-              <a key={desk.address} href={`mailto:${desk.address}`} className="hover:underline break-all">
-                {desk.address}
+            {[
+              { label: "About", href: "/about-us" },
+              { label: "Services", href: "/#portfolio" },
+              { label: "Associates", href: "/#associates" },
+              { label: "Clients", href: "/clients" },
+              { label: "Support AI", href: "/support" },
+              { label: "Executed Sites", href: "/#news" },
+              { label: "FAQ", href: "/faq" },
+              { label: "Contact", href: "/contact" },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate(item.href);
+                  }
+                }}
+                className="hover:underline"
+              >
+                {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="flex flex-col gap-1 text-xs leading-4">
-            <p className="mb-3 text-[8px] uppercase tracking-[0.2em] text-muted-foreground">
+          <nav aria-label="Offices" className="flex flex-col gap-1.5 text-xs leading-4 min-w-0">
+            <p className="mb-2 text-[8px] uppercase tracking-[0.2em] text-muted-foreground">
+              Offices
+            </p>
+            <p className="font-medium text-foreground">Pune Office</p>
+            <p className="text-foreground/80">Dhayari Phata, Sinhgad Rd, Pune 411041</p>
+            <p className="mt-2 font-medium text-foreground">Thane Office</p>
+            <p className="text-foreground/80">Lokpuram, Thane (W) 400610</p>
+          </nav>
+
+          <div className="flex flex-col gap-1.5 text-xs leading-4 min-w-0">
+            <p className="mb-2 text-[8px] uppercase tracking-[0.2em] text-muted-foreground">
               Contact
             </p>
+            <a href={`mailto:${COMPANY_INFO.email}`} className="hover:underline break-all">
+              {COMPANY_INFO.email}
+            </a>
             <a href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`} className="hover:underline">
               {COMPANY_INFO.phone}
             </a>
-            <p className="text-foreground/85">{COMPANY_INFO.address}</p>
           </div>
         </div>
 
