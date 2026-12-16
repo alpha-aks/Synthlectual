@@ -16,10 +16,7 @@ export default function App() {
   const [contactDialogOpen, setContactDialogOpen] = useState(false);
 
   return (
-    <div className="min-h-screen w-full text-foreground flex flex-col relative font-sans">
-      {/* Global Light Blue Texture Canvas across the entire site */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 web-blue-texture" />
-
+    <div className="min-h-screen w-full bg-background text-foreground flex flex-col relative font-sans">
       <WavePreloader />
       <a
         href="#main-content"
@@ -30,7 +27,7 @@ export default function App() {
 
       <Header onOpenContact={() => setContactDialogOpen(true)} />
 
-      <main id="main-content" className="relative z-10 flex flex-col">
+      <main id="main-content" className="flex flex-col">
         <HeroSection />
         <PortfolioSection />
         <MetricsSection />
@@ -46,9 +43,7 @@ export default function App() {
         />
       </main>
 
-      <div className="relative z-10">
-        <FooterSection />
-      </div>
+      <FooterSection />
     </div>
   );
 }

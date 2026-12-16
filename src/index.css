@@ -1,5 +1,10 @@
 /*
- * Synthlectual Laboratories — Light White Theme Entry
+ * UXMAGIC AI — theme entry for the generated React export.
+ *
+ * Import once from your app entry (e.g. main.tsx):  import "./index.css";
+ * Requires Tailwind v4 — npm install tailwindcss @tailwindcss/vite
+ *
+ * Retheme the whole export by editing the :root values below.
  */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
@@ -53,7 +58,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--foreground);
     outline-offset: 2px;
   }
 
@@ -62,26 +67,26 @@
   .bg-primary { color: var(--primary-foreground); }
   .bg-secondary { color: var(--secondary-foreground); }
   .bg-accent { color: var(--accent-foreground, var(--foreground)); }
-  .bg-tertiary { color: var(--tertiary-foreground, var(--foreground)); }
+  .bg-tertiary { color: var(--tertiary-foreground, var(--primary-foreground)); }
   .bg-destructive { color: var(--destructive-foreground, var(--primary-foreground)); }
 }
 
 :root {
-  --background: #f4f8ff;
-  --foreground: #0a1f5c;
+  --background: #001d7c;
+  --foreground: #ffffff;
   --primary: #0b5cff;
   --primary-foreground: #ffffff;
-  --secondary: #e8f1ff;
-  --secondary-foreground: #0a1f5c;
-  --tertiary: #eff5ff;
-  --muted: #eaf2ff;
-  --muted-foreground: #465b88;
-  --accent: #edf4ff;
+  --secondary: #0f2b84;
+  --secondary-foreground: #ffffff;
+  --tertiary: #0a1f86;
+  --muted: #0f2b84;
+  --muted-foreground: #8E9BC6;
+  --accent: #0a1f86;
   --destructive: #ef4444;
-  --card: #f8fbff;
-  --card-foreground: #0a1f5c;
-  --border: #c9dbf7;
-  --input: #c9dbf7;
+  --card: #0f2b84;
+  --card-foreground: #ffffff;
+  --border: #e8eef9;
+  --input: #e8eef9;
   --ring: #0b5cff;
   --radius: 3px;
   --font-sans: Inter, sans-serif;
@@ -91,43 +96,23 @@
   --shadow-offset-y: 10;
   --shadow-blur: 30;
   --shadow-spread: -8;
-  --shadow-color: rgba(11, 92, 255, 0.08);
-  --accent-foreground: #0a1f5c;
-  --tertiary-foreground: #0a1f5c;
-  --destructive-foreground: #ffffff;
-  --primary-text: #0b5cff;
-  --secondary-text: #0a1f5c;
-  --tertiary-text: #0a1f5c;
-  --accent-text: #0b5cff;
-  --destructive-text: #dc2626;
+  --shadow-color: rgba(15, 23, 42, 0.12);
+  --accent-foreground: #FFFFFF;
+  --tertiary-foreground: #FFFFFF;
+  --destructive-foreground: #1C1C1C;
+  --primary-text: #4D9EFF;
+  --secondary-text: #6F9AFC;
+  --tertiary-text: #6D99FF;
+  --accent-text: #6D99FF;
+  --destructive-text: #FF6E68;
 }
 
-.web-blue-texture {
-  background-color: #f4f8ff;
-  background-image:
-    radial-gradient(circle at 12% 14%, rgba(59, 130, 246, 0.14) 0%, transparent 42%),
-    radial-gradient(circle at 86% 24%, rgba(11, 92, 255, 0.1) 0%, transparent 40%),
-    radial-gradient(circle at 22% 62%, rgba(96, 165, 250, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 78% 82%, rgba(56, 189, 248, 0.12) 0%, transparent 44%),
-    radial-gradient(rgba(11, 92, 255, 0.12) 1px, transparent 1px),
-    linear-gradient(to right, rgba(11, 92, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 92, 255, 0.035) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    100% 100%,
-    100% 100%,
-    100% 100%,
-    24px 24px,
-    96px 96px,
-    96px 96px;
-}
-
-.brand-gradient { background-image: linear-gradient(135deg, var(--background), var(--secondary)); }
+.brand-gradient { background-image: linear-gradient(135deg, var(--primary), var(--accent)); }
 .shadow-theme {
   box-shadow:
     calc(var(--shadow-offset-x, 0) * 1px) calc(var(--shadow-offset-y, 10) * 1px)
     calc(var(--shadow-blur, 30) * 1px) calc(var(--shadow-spread, -8) * 1px)
-    var(--shadow-color, rgba(15, 23, 42, 0.08));
+    var(--shadow-color, rgba(15, 23, 42, 0.12));
 }
 
 .text-primary { color: var(--primary-text, var(--primary)); }
@@ -137,7 +122,7 @@
 .text-destructive { color: var(--destructive-text, var(--destructive)); }
 
 dialog::backdrop {
-  background: rgba(10, 31, 92, 0.45);
+  background: rgba(0, 14, 64, 0.72);
   backdrop-filter: blur(6px);
 }
 

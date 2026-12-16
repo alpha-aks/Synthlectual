@@ -30,7 +30,7 @@ const HOVER_MOTION: Record<ArrowDirection, string> = {
   down: "group-hover:translate-y-0.5",
 };
 
-/** Frosted translucent liquid-glass arrow medallion adaptive for light and colored surfaces. */
+/** Frosted translucent liquid-glass arrow medallion with specular top highlight. */
 export function LiquidGlassArrow({
   direction = "right",
   size = "sm",
@@ -41,9 +41,10 @@ export function LiquidGlassArrow({
   return (
     <span
       aria-hidden="true"
-      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-current/20 bg-gradient-to-br from-white/55 via-white/25 to-white/10 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),inset_0_-1px_2px_rgba(10,31,92,0.08),0_4px_14px_rgba(10,31,92,0.12)] transition-all duration-300 group-hover:border-current/40 group-hover:from-white/75 group-hover:shadow-[inset_0_1px_2px_rgba(255,255,255,0.95),0_6px_18px_rgba(10,31,92,0.18)] ${dims.box} ${className}`}
+      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/40 bg-gradient-to-br from-white/30 via-white/12 to-white/5 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),inset_0_-1px_2px_rgba(11,92,255,0.3),0_6px_16px_rgba(0,14,64,0.28)] transition-all duration-300 group-hover:border-white/65 group-hover:from-white/40 group-hover:shadow-[inset_0_1px_2px_rgba(255,255,255,0.85),0_8px_22px_rgba(11,92,255,0.35)] ${dims.box} ${className}`}
     >
-      <span className="pointer-events-none absolute inset-x-1 top-0.5 h-1/2 rounded-full bg-gradient-to-b from-white/60 to-transparent" />
+      {/* Top specular meniscus highlight */}
+      <span className="pointer-events-none absolute inset-x-1 top-0.5 h-1/2 rounded-full bg-gradient-to-b from-white/45 to-transparent" />
       <Icon
         icon={ICON_MAP[direction]}
         className={`relative z-10 text-current transition-transform duration-300 ${dims.icon} ${HOVER_MOTION[direction]}`}

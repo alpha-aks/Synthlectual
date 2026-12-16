@@ -13,13 +13,13 @@ function HeroMedia() {
         src={ASSETS.heroBg}
         alt="Pharmaceutical scientist in a white lab coat and safety glasses inspecting a flask next to a laboratory reactor"
         fetchPriority="high"
-        className="h-full w-full object-cover object-[center_22%] contrast-[1.05] saturate-[1.14] brightness-[1.04]"
+        className="h-full w-full object-cover object-[center_22%] contrast-[1.05] saturate-[1.18] brightness-[1.04]"
       />
-      {/* Light blue tint accent preserving vibrant photo tones and crisp dark-navy text contrast */}
-      <div className="absolute inset-0 bg-primary/22 mix-blend-color" />
-      <div className="absolute inset-0 bg-[#3b82f6]/18 mix-blend-soft-light" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#dbeafe]/80 via-[#eff6ff]/30 to-[#bfdbfe]/20" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#e6f0ff]/75 via-transparent to-[#f4f8ff]/95" />
+      {/* Light accent-blue tint preserving rich photo colors while ensuring text contrast */}
+      <div className="absolute inset-0 bg-accent/18 mix-blend-color" />
+      <div className="absolute inset-0 bg-primary/15 mix-blend-soft-light" />
+      <div className="absolute inset-0 bg-gradient-to-r from-accent/35 via-transparent to-accent/15" />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/45 via-transparent to-background/85" />
     </div>
   );
 }
@@ -194,8 +194,8 @@ export function HeroSection() {
           amp * 1.15,
           0.0042,
           time * 1.1,
-          "rgba(214, 232, 255, 0.85)",
-          "rgba(11, 92, 255, 0.22)"
+          "rgba(11, 92, 255, 0.72)",
+          "rgba(255, 255, 255, 0.22)"
         );
 
         drawWaveLayer(
@@ -205,13 +205,14 @@ export function HeroSection() {
           amp * 0.95,
           0.0052,
           -time * 0.85 + 1.4,
-          "rgba(235, 243, 255, 0.95)"
+          "rgba(10, 31, 134, 0.9)"
         );
 
         const grad = ctx.createLinearGradient(0, Math.max(0, baseY - 20), 0, h);
-        grad.addColorStop(0, "#e6f0ff");
-        grad.addColorStop(0.28, "#f4f8ff");
-        grad.addColorStop(1, "#edf4ff");
+        grad.addColorStop(0, "#0b5cff");
+        grad.addColorStop(0.28, "#0a1f86");
+        grad.addColorStop(0.7, "#001d7c");
+        grad.addColorStop(1, "#001d7c");
         drawWaveLayer(
           w,
           h,
@@ -220,7 +221,7 @@ export function HeroSection() {
           0.0036,
           time * 0.65 + 2.7,
           grad,
-          "rgba(11, 92, 255, 0.16)"
+          "rgba(77, 158, 255, 0.35)"
         );
 
         ctx.restore();
@@ -261,7 +262,7 @@ export function HeroSection() {
 
   if (reducedMotion) {
     return (
-      <section id="flow" ref={flowRef} className="relative overflow-hidden bg-transparent text-foreground">
+      <section id="flow" ref={flowRef} className="relative overflow-hidden bg-background text-foreground">
         <div className="relative h-[88vh] min-h-[620px] max-h-[920px] w-full overflow-hidden">
           <div id="hero" className="relative h-full w-full">
             <HeroMedia />
@@ -285,7 +286,7 @@ export function HeroSection() {
     <section
       id="flow"
       ref={flowRef}
-      className="relative h-[270vh] bg-transparent text-foreground"
+      className="relative h-[270vh] bg-background text-foreground"
     >
       <div id="about" className="pointer-events-none absolute left-0 top-[172vh] h-px w-px" aria-hidden="true" />
 
@@ -536,14 +537,14 @@ function AboutRingStage({
                       y={0}
                       width={440}
                       height={440}
-                      fill={isSelected ? "rgba(11,92,255,0.08)" : "rgba(255,255,255,0.48)"}
+                      fill={isSelected ? "rgba(11,92,255,0.16)" : "rgba(0,29,124,0.38)"}
                       className="transition-colors duration-300"
                     />
                   </g>
                   <path
                     d={arcPath}
                     fill="none"
-                    stroke={isSelected ? "#0b5cff" : "rgba(10,31,92,0.18)"}
+                    stroke={isSelected ? "#4D9EFF" : "rgba(232,238,249,0.22)"}
                     strokeWidth={isSelected ? 2 : 1}
                     className="transition-all duration-300"
                   />

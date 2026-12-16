@@ -18,8 +18,8 @@ export function WavePreloader() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const holdMs = 950;
-    const settleMs = 1350;
+    const holdMs = 950; // Initial solid blue screen + Synthlectual logo
+    const settleMs = 1350; // Waves come down and settle past bottom
     const totalMs = holdMs + settleMs;
     const startTime = performance.now();
 
@@ -91,12 +91,14 @@ export function WavePreloader() {
         setLogoPhase("out");
       }
 
+      // Compute wave descent from -90px (covering whole screen) down to h + 110px
       const t = elapsed <= holdMs ? 0 : Math.min(1, (elapsed - holdMs) / settleMs);
+      // Cubic ease-in-out for smooth liquid settling
       const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       const baseY = -90 + eased * (h + 210);
       const amp = 14 + Math.sin(t * Math.PI) * 34;
 
-      // Layer 1: Light sky-blue wave crest
+      // Layer 1: Luminous cobalt wave crest (#0b5cff)
       drawDescendingWave(
         w,
         h,
@@ -104,11 +106,11 @@ export function WavePreloader() {
         amp * 1.15,
         0.0044,
         waveTime * 1.15,
-        "rgba(214, 232, 255, 0.88)",
-        "rgba(11, 92, 255, 0.22)"
+        "rgba(11, 92, 255, 0.78)",
+        "rgba(255, 255, 255, 0.35)"
       );
 
-      // Layer 2: Soft ice-blue swell
+      // Layer 2: Sapphire mid-swell (#0a1f86)
       drawDescendingWave(
         w,
         h,
@@ -116,14 +118,15 @@ export function WavePreloader() {
         amp * 0.95,
         0.0054,
         -waveTime * 0.9 + 1.2,
-        "rgba(235, 243, 255, 0.96)"
+        "rgba(10, 31, 134, 0.92)"
       );
 
-      // Layer 3: Light blue textured base (#f4f8ff -> #e8f1ff)
+      // Layer 3: Deep navy base (#001d7c)
       const grad = ctx.createLinearGradient(0, Math.max(0, baseY), 0, h);
-      grad.addColorStop(0, "#e6f0ff");
-      grad.addColorStop(0.35, "#f4f8ff");
-      grad.addColorStop(1, "#edf4ff");
+      grad.addColorStop(0, "#0b5cff");
+      grad.addColorStop(0.25, "#0a1f86");
+      grad.addColorStop(0.75, "#001d7c");
+      grad.addColorStop(1, "#001d7c");
       drawDescendingWave(
         w,
         h,
@@ -132,7 +135,7 @@ export function WavePreloader() {
         0.0038,
         waveTime * 0.7 + 2.5,
         grad,
-        "rgba(11, 92, 255, 0.16)"
+        "rgba(77, 158, 255, 0.38)"
       );
 
       if (elapsed < totalMs) {
@@ -164,7 +167,7 @@ export function WavePreloader() {
         }`}
       >
         <BrandLogo className="w-56 sm:w-72" />
-        <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-muted-foreground">
+        <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-foreground/75">
           Intelligent Synthetic Solutions
         </span>
       </div>
