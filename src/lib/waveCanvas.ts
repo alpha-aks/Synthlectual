@@ -1,0 +1,96 @@
+/** Draws a single multi-harmonic liquid wave polygon and optional crest highlight. */
+export function drawWaveLayer(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  baseY: number,
+  amp: number,
+  freq: number,
+  phase: number,
+  fillStyle: string | CanvasGradient,
+  crestStroke?: string
+) {
+  ctx.beginPath();
+  const step = Math.max(8, Math.floor(w / 80));
+  for (let x = 0; x <= w + step; x += step) {
+    const y =
+      baseY +
+      Math.sin(x * freq + phase) * amp +
+      Math.cos(x * freq * 0.55 - phase * 0.75) * (amp * 0.42);
+    if (x === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.lineTo(w, h + 60);
+  ctx.lineTo(0, h + 60);
+  ctx.closePath();
+  ctx.fillStyle = fillStyle;
+  ctx.fill();
+
+  if (crestStroke) {
+    ctx.beginPath();
+    for (let x = 0; x <= w + step; x += step) {
+      const y =
+        baseY +
+        Math.sin(x * freq + phase) * amp +
+        Math.cos(x * freq * 0.55 - phase * 0.75) * (amp * 0.42);
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = crestStroke;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+}
+
+/** Renders the signature 3-layer cobalt/sapphire/navy Synthlectual ocean waves. */
+export function renderThreeWaveLayers(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  baseY: number,
+  amp: number,
+  waveTime: number
+) {
+  // Layer 1: Luminous cobalt wave crest (#0b5cff)
+  drawWaveLayer(
+    ctx,
+    w,
+    h,
+    baseY - 28,
+    amp * 1.15,
+    0.0044,
+    waveTime * 1.15,
+    "rgba(11, 92, 255, 0.78)",
+    "rgba(255, 255, 255, 0.35)"
+  );
+
+  // Layer 2: Sapphire mid-swell (#0a1f86)
+  drawWaveLayer(
+    ctx,
+    w,
+    h,
+    baseY - 6,
+    amp * 0.95,
+    0.0054,
+    -waveTime * 0.9 + 1.2,
+    "rgba(10, 31, 134, 0.92)"
+  );
+
+  // Layer 3: Deep navy base (#001d7c)
+  const grad = ctx.createLinearGradient(0, Math.max(0, baseY), 0, h);
+  grad.addColorStop(0, "#0b5cff");
+  grad.addColorStop(0.25, "#0a1f86");
+  grad.addColorStop(0.75, "#001d7c");
+  grad.addColorStop(1, "#001d7c");
+  drawWaveLayer(
+    ctx,
+    w,
+    h,
+    baseY + 18,
+    amp * 0.85,
+    0.0038,
+    waveTime * 0.7 + 2.5,
+    grad,
+    "rgba(77, 158, 255, 0.38)"
+  );
+}

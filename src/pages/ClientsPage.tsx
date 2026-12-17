@@ -100,7 +100,7 @@ export function ClientsPage({ onNavigate, onOpenContact }: ClientsPageProps) {
       <section
         id="clients-directory"
         aria-labelledby="clients-dir-heading"
-        className="bg-primary/10 border-t border-border/15 py-16 md:py-24 px-6 md:px-10"
+        className="bg-primary/10 site-light-texture border-t border-border/15 py-16 md:py-24 px-6 md:px-10"
       >
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-border/20">

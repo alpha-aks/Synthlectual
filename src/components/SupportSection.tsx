@@ -11,7 +11,7 @@ export function SupportSection({ onNavigate, hideAskCta = false }: SupportSectio
     <section
       id="support"
       aria-label="Office Locations and Legal Registration"
-      className="bg-primary px-6 pb-32 pt-4 text-primary-foreground"
+      className="bg-primary site-light-texture px-6 pb-32 pt-4 text-primary-foreground"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <p className="font-mono text-[9px] uppercase leading-none tracking-[0.22em] text-primary-foreground">

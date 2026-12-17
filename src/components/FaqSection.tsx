@@ -30,7 +30,7 @@ export function FaqSection({ onNavigate }: FaqSectionProps) {
     <section
       id="faq"
       aria-label="FAQs"
-      className="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-primary px-6 py-28 text-primary-foreground"
+      className="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-primary site-light-texture px-6 py-28 text-primary-foreground"
     >
       <div>
         <h2

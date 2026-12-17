@@ -52,11 +52,15 @@ export const FAQ_PAGE_ITEMS: FaqPageItem[] = [
   {
     id: "ov-legal",
     category: "overview",
-    question: "What are Synthlectual Laboratories' legal & MSME registration details?",
+    question: "What are Synthlectual Laboratories' legal, MSME & Trademark registration details?",
     paragraphs: [
-      "Synthlectual Laboratories is a registered Indian MSME entity with the following verified registration numbers:",
+      "Synthlectual Laboratories is a registered Indian MSME entity and holds a registered Indian Trademark for SYNTHLECTUAL:",
     ],
-    bullets: COMPANY_INFO.legal.map((item) => `${item.label}: ${item.value}`),
+    bullets: [
+      ...COMPANY_INFO.legal.map((item) => `${item.label}: ${item.value}`),
+      `Registered Trademark: ${COMPANY_INFO.trademark.wordmark} (Trade Mark No. ${COMPANY_INFO.trademark.number}, ${COMPANY_INFO.trademark.classNo}, Form RG-2 Certificate No. ${COMPANY_INFO.trademark.certificateNo}, Registered ${COMPANY_INFO.trademark.registeredDate}, Sealed ${COMPANY_INFO.trademark.sealedDate}, ${COMPANY_INFO.trademark.registry})`,
+    ],
+    action: { label: "View Trademark Certificate on About Us", to: "/about-us" },
   },
   {
     id: "ov-vision-mission",

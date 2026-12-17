@@ -16,6 +16,7 @@ import { SupportPage } from "./pages/SupportPage";
 import { FaqPage } from "./pages/FaqPage";
 import { AboutUsPage } from "./pages/AboutUsPage";
 import { ServiceDetailPage } from "./pages/ServiceDetailPage";
+import { ExecutedSiteDetailPage } from "./pages/ExecutedSiteDetailPage";
 import { ContactPage } from "./pages/ContactPage";
 
 function normalizePath(path: string) {
@@ -55,16 +56,21 @@ export default function App() {
     const fromPath = normalizePath(window.location.pathname);
     const currentY = window.scrollY;
 
-    // Remember exact origin coordinates when entering /services/* from another page
-    const enteringService = targetPath === "/services" || targetPath.startsWith("/services/");
-    const fromService = fromPath === "/services" || fromPath.startsWith("/services/");
-    if (enteringService && !fromService) {
+    // Remember exact origin coordinates when entering /services/* or /executed-sites/* from another page
+    const isDetailTarget = (p: string) =>
+      p === "/services" ||
+      p.startsWith("/services/") ||
+      p === "/executed-sites" ||
+      p.startsWith("/executed-sites/");
+    const enteringDetail = isDetailTarget(targetPath);
+    const fromDetail = isDetailTarget(fromPath);
+    if (enteringDetail && !fromDetail) {
       serviceOriginRef.current = {
         url: `${fromPath}${window.location.hash}`,
         path: fromPath,
         scrollY: currentY,
       };
-    } else if (!enteringService) {
+    } else if (!enteringDetail) {
       serviceOriginRef.current = null;
     }
 
@@ -86,23 +92,26 @@ export default function App() {
     }
   }, []);
 
-  const goBackFromService = useCallback(() => {
-    const origin = serviceOriginRef.current;
-    serviceOriginRef.current = null;
+  const goBackFromDetail = useCallback(
+    (fallbackHash: string) => {
+      const origin = serviceOriginRef.current;
+      serviceOriginRef.current = null;
 
-    if (origin) {
-      window.history.pushState({ scrollY: origin.scrollY }, "", origin.url);
-      setCurrentPath(origin.path);
-      requestAnimationFrame(() => {
+      if (origin) {
+        window.history.pushState({ scrollY: origin.scrollY }, "", origin.url);
+        setCurrentPath(origin.path);
         requestAnimationFrame(() => {
-          window.scrollTo({ top: origin.scrollY, behavior: "instant" });
+          requestAnimationFrame(() => {
+            window.scrollTo({ top: origin.scrollY, behavior: "instant" });
+          });
         });
-      });
-      return;
-    }
+        return;
+      }
 
-    navigate("/#portfolio");
-  }, [navigate]);
+      navigate(`/${fallbackHash}`);
+    },
+    [navigate]
+  );
 
   const isClientsRoute = currentPath === "/clients";
   const isSupportRoute = currentPath === "/support";
@@ -114,6 +123,11 @@ export default function App() {
   const activeServiceId = currentPath.startsWith("/services/")
     ? currentPath.slice("/services/".length)
     : "quality-regulatory";
+  const isExecutedSiteRoute =
+    currentPath === "/executed-sites" || currentPath.startsWith("/executed-sites/");
+  const activeSiteId = currentPath.startsWith("/executed-sites/")
+    ? currentPath.slice("/executed-sites/".length)
+    : "clean-room";
 
   return (
     <div className="min-h-screen w-full bg-background text-foreground flex flex-col relative font-sans">
@@ -190,7 +204,22 @@ export default function App() {
           <>
             <ServiceDetailPage
               serviceId={activeServiceId}
-              onBack={goBackFromService}
+              onBack={() => goBackFromDetail("#portfolio")}
+              onNavigate={navigate}
+              onOpenContact={() => setContactDialogOpen(true)}
+            />
+            <ContactSection
+              hideBanner
+              dialogOpen={contactDialogOpen}
+              onOpenDialog={() => setContactDialogOpen(true)}
+              onCloseDialog={() => setContactDialogOpen(false)}
+            />
+          </>
+        ) : isExecutedSiteRoute ? (
+          <>
+            <ExecutedSiteDetailPage
+              siteId={activeSiteId}
+              onBack={() => goBackFromDetail("#news")}
               onNavigate={navigate}
               onOpenContact={() => setContactDialogOpen(true)}
             />
@@ -209,7 +238,7 @@ export default function App() {
             <AssociatesSection />
             <PartnersSection onNavigate={navigate} />
             <SupportSection onNavigate={navigate} />
-            <NewsSection />
+            <NewsSection onNavigate={navigate} />
             <FaqSection onNavigate={navigate} />
             <ContactSection
               dialogOpen={contactDialogOpen}

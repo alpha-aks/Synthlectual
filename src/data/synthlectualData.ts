@@ -1,5 +1,6 @@
 import heroLabImg from "../assets/hero-lab.jpg";
 import synthlectualLogo from "../assets/synthlectual-logo.png";
+import trademarkCertImg from "../assets/trademark-certificate.jpg";
 
 // Founder & Associates portraits (extracted from Synthlectual Company Profile_New.pdf)
 import kadamImg from "../assets/team/shashikant-kadam.jpg";
@@ -130,6 +131,7 @@ export const ASSETS = {
   heroBg: heroLabImg,
   labPhoto: siteCleanroomImg,
   contactBg: siteInstrumentationImg,
+  trademarkCert: trademarkCertImg,
 };
 
 export const COMPANY_INFO = {
@@ -164,6 +166,22 @@ export const COMPANY_INFO = {
     { label: "Enrolment Certificate No.", value: "99495013730P" },
     { label: "Reg. Certificate / Intimation Receipt No.", value: "2531000319616634" },
   ],
+  trademark: {
+    wordmark: "SYNTHLECTUAL",
+    number: "6863072",
+    classNo: "Class 42",
+    certificateNo: "4069731",
+    journalNo: "2269",
+    registeredDate: "18 February 2025",
+    sealedDate: "26 November 2026",
+    validity: "10 Years (Renewable every 10 years)",
+    registry: "Trade Marks Registry, Government of India (Mumbai)",
+    proprietor:
+      "Shashikant Vitthal Kadam trading as Synthlectual Laboratories (Proprietorship, Pune 411041)",
+    scope:
+      "Consultancy in the field of Chemistry / Consultancy Services related to Chemicals & Chemistry",
+    pdfHref: "/trademark-synthlectual.pdf",
+  },
   vision:
     'To solve The Mystery of "Chemical, Environmental & Regulatory Complications" through a strong knowledge of Chemical Processes, The Best Environmental Impact Assessment Model, Regulatory Expertise, Safety Practices, & Engineering Designs for reducing the damage to environment, human being, & economy ensuring the growth of industrial sector.',
   mission:

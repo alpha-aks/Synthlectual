@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
 import { BrandLogo } from "./BrandLogo";
-import { LiquidGlassArrow } from "./LiquidGlassArrow";
+import { MobileWaveDrawer } from "./MobileWaveDrawer";
 
 const NAV_LINKS = [
   { label: "About", href: "/about-us" },
@@ -96,51 +96,14 @@ export function Header({ currentPath, onNavigate, onOpenContact }: HeaderProps) 
         <Icon icon={mobileOpen ? "lucide:x" : "lucide:menu"} className="size-5" />
       </button>
 
-      {mobileOpen && (
-        <div
-          id="mobile-nav-drawer"
-          className="md:hidden fixed inset-0 z-40 flex flex-col bg-background/95 backdrop-blur-md px-6 pt-6 pb-10 text-foreground"
-        >
-          <div className="flex items-center justify-between">
-            <BrandLogo onDark className="w-32" />
-            <button
-              type="button"
-              aria-label="Close navigation menu"
-              onClick={() => setMobileOpen(false)}
-              className="flex size-10 items-center justify-center border border-border/50 text-foreground cursor-pointer"
-            >
-              <Icon icon="lucide:x" className="size-5" />
-            </button>
-          </div>
-          <nav aria-label="Mobile navigation" className="mt-12 flex flex-col gap-5 text-2xl font-light tracking-tight">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  setMobileOpen(false);
-                  onNavigate(link.href);
-                }}
-                className="border-b border-border/20 pb-3 hover:text-primary transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenContact();
-              }}
-              className="group mt-4 flex h-14 items-center justify-between bg-primary px-5 text-sm text-primary-foreground cursor-pointer"
-            >
-              <span>Work with Us</span>
-              <LiquidGlassArrow direction="right" size="sm" />
-            </button>
-          </nav>
-        </div>
-      )}
+      <MobileWaveDrawer
+        open={mobileOpen}
+        links={NAV_LINKS}
+        currentPath={currentPath}
+        onClose={() => setMobileOpen(false)}
+        onNavigate={onNavigate}
+        onOpenContact={onOpenContact}
+      />
     </header>
   );
 }

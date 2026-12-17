@@ -52,64 +52,48 @@ export function PortfolioSection({ onNavigate }: PortfolioSectionProps) {
     <section
       id="portfolio"
       aria-label="Services and Capabilities"
-      className="overflow-hidden bg-background pt-16 pb-28 md:pb-36 text-foreground"
+      className="overflow-hidden bg-background site-light-texture pt-16 pb-28 md:pb-36 text-foreground"
     >
       <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Services &amp; Capabilities · Integrated Consulting
-            </p>
-            <h2
-              id="range-h"
-              className="mt-3 font-heading text-4xl md:text-5xl font-normal leading-[0.95] tracking-[-0.04em]"
-            >
-              <span className="block">One roof.</span>
-              <span className="block">End-to-end expertise.</span>
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="text-sm font-mono mr-2" aria-live="polite">
-              <b>{String(currentServiceIndex + 1).padStart(2, "0")}</b>
-              <span className="text-muted-foreground">
-                {" "}
-                / {String(services.length).padStart(2, "0")}
-              </span>
-            </p>
-            <button
-              type="button"
-              onClick={() => handleStep("prev")}
-              aria-label="Previous services"
-              disabled={currentServiceIndex === 0}
-              className="group inline-flex items-center justify-center disabled:opacity-35 transition-opacity cursor-pointer"
-            >
-              <LiquidGlassArrow direction="left" size="md" />
-            </button>
-            <button
-              type="button"
-              onClick={() => handleStep("next")}
-              aria-label="Next services"
-              disabled={currentServiceIndex === services.length - 1}
-              className="group inline-flex items-center justify-center disabled:opacity-35 transition-opacity cursor-pointer"
-            >
-              <LiquidGlassArrow direction="right" size="md" />
-            </button>
-            <a
-              href="#associates"
-              className="group inline-flex items-center gap-3 border border-border/40 bg-white/5 px-4 py-2 text-xs backdrop-blur-xs hover:bg-primary hover:border-primary transition-colors"
-            >
-              <span>Meet Our Associates</span>
-              <LiquidGlassArrow direction="right" size="xs" />
-            </a>
-          </div>
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+            Services &amp; Capabilities · Integrated Consulting
+          </p>
+          <h2
+            id="range-h"
+            className="mt-3 font-heading text-4xl md:text-5xl font-normal leading-[0.95] tracking-[-0.04em]"
+          >
+            <span className="block">One roof.</span>
+            <span className="block">End-to-end expertise.</span>
+          </h2>
         </div>
 
-        <div
-          ref={scrollRef}
-          onScroll={handleScrollSync}
-          className="mt-10 flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
+        <div className="relative mt-10">
+          <button
+            type="button"
+            onClick={() => handleStep("prev")}
+            aria-label="Previous services"
+            disabled={currentServiceIndex === 0}
+            className="group absolute left-2 top-36 -translate-y-1/2 z-30 inline-flex items-center justify-center disabled:opacity-35 transition-opacity cursor-pointer"
+          >
+            <LiquidGlassArrow direction="left" size="md" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleStep("next")}
+            aria-label="Next services"
+            disabled={currentServiceIndex === services.length - 1}
+            className="group absolute right-2 top-36 -translate-y-1/2 z-30 inline-flex items-center justify-center disabled:opacity-35 transition-opacity cursor-pointer"
+          >
+            <LiquidGlassArrow direction="right" size="md" />
+          </button>
+
+          <div
+            ref={scrollRef}
+            onScroll={handleScrollSync}
+            className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
           {services.map((service) => (
             <article key={service.id} className="w-64 shrink-0 snap-start">
               <a
@@ -150,6 +134,7 @@ export function PortfolioSection({ onNavigate }: PortfolioSectionProps) {
               </a>
             </article>
           ))}
+          </div>
         </div>
 
         <div className="mt-6 h-px w-full bg-border/25" aria-hidden="true">

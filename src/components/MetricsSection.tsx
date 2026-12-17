@@ -4,7 +4,7 @@ export function MetricsSection() {
   return (
     <section
       aria-label="Synthlectual Laboratories experience and scale"
-      className="grid min-h-[760px] w-full grid-cols-1 lg:grid-cols-[48.85%_51.15%] overflow-hidden bg-primary text-primary-foreground"
+      className="grid min-h-[760px] w-full grid-cols-1 lg:grid-cols-[48.85%_51.15%] overflow-hidden bg-primary site-light-texture text-primary-foreground"
     >
       <figure className="h-[380px] sm:h-[460px] lg:h-full overflow-hidden rounded-r-sm relative">
         <img

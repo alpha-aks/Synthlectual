@@ -72,7 +72,7 @@ export function AssociatesSection() {
     <section
       id="associates"
       aria-label="Founder and Associates"
-      className="bg-primary pt-28 pb-32 text-primary-foreground"
+      className="bg-primary site-light-texture pt-28 pb-32 text-primary-foreground"
     >
       <div className="px-6">
         {/* Header Row matching original layout */}

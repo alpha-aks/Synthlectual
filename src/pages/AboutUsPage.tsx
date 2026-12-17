@@ -136,7 +136,7 @@ export function AboutUsPage({ onNavigate, onOpenContact }: AboutUsPageProps) {
       {/* Section 2: Flipped Editorial Band — Quality Management Systems & Audits */}
       <section
         aria-label="Quality Management Systems & Audits Associate"
-        className="relative overflow-hidden bg-secondary py-16 md:py-24 border-y border-border/20"
+        className="relative overflow-hidden bg-secondary site-light-texture py-16 md:py-24 border-y border-border/20"
       >
         <div
           aria-hidden="true"
@@ -203,7 +203,7 @@ export function AboutUsPage({ onNavigate, onOpenContact }: AboutUsPageProps) {
       {/* Section 3: Statutory Liaison — MPCB/CPCB, DISH & PESO (All 4 Individual Blocks) */}
       <section
         aria-label="MPCB, CPCB, DISH and PESO Associates"
-        className="relative overflow-hidden bg-background py-16 md:py-24"
+        className="relative overflow-hidden bg-background site-light-texture py-16 md:py-24"
       >
         <div
           aria-hidden="true"
@@ -284,7 +284,7 @@ export function AboutUsPage({ onNavigate, onOpenContact }: AboutUsPageProps) {
       {/* Section 4: Environmental Consulting — Universe Enviro ("From Soil To Soil") */}
       <section
         aria-label="Environmental Consulting — Universe Enviro"
-        className="relative overflow-hidden bg-secondary py-16 md:py-24 border-y border-border/20"
+        className="relative overflow-hidden bg-secondary site-light-texture py-16 md:py-24 border-y border-border/20"
       >
         <div
           aria-hidden="true"
@@ -382,7 +382,7 @@ export function AboutUsPage({ onNavigate, onOpenContact }: AboutUsPageProps) {
       {/* Section 5: Engineering Design Consulting — Entech Solutions (All 5 Experts in Individual Divs) */}
       <section
         aria-label="Engineering Consulting Associates — Entech Solutions"
-        className="relative overflow-hidden bg-background py-16 md:py-24"
+        className="relative overflow-hidden bg-background site-light-texture py-16 md:py-24"
       >
         <div
           aria-hidden="true"
@@ -469,10 +469,95 @@ export function AboutUsPage({ onNavigate, onOpenContact }: AboutUsPageProps) {
         </div>
       </section>
 
-      {/* Section 6: Bottom Closing Band — "Our team is constantly growing" + Vision/Values + Pill CTA */}
+      {/* Section 6: Registered Trademark of Synthlectual® */}
+      <section
+        id="trademark"
+        aria-labelledby="trademark-heading"
+        className="relative overflow-hidden bg-secondary site-light-texture py-16 md:py-24 border-t border-border/20"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 bottom-0 h-64 w-64 bg-primary/15"
+        />
+
+        <div className="relative z-10 mx-auto max-w-6xl px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#34d399] mb-2">
+              06 · Intellectual Property · Trade Marks Act, 1999
+            </p>
+            <h2
+              id="trademark-heading"
+              className="font-heading text-3xl sm:text-4xl font-normal tracking-tight text-white"
+            >
+              Registered Trademark of Synthlectual&reg;
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-foreground/85 max-w-2xl">
+              Officially registered wordmark{" "}
+              <strong className="font-semibold text-white">
+                {COMPANY_INFO.trademark.wordmark}
+              </strong>{" "}
+              under {COMPANY_INFO.trademark.registry} (Form RG-2 · Section 23(2), Rule 56(1)).
+            </p>
+
+            {/* Verified Trademark Metadata Grid */}
+            <dl className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              {[
+                { label: "Trade Mark No.", value: COMPANY_INFO.trademark.number },
+                { label: "Class", value: COMPANY_INFO.trademark.classNo },
+                { label: "Certificate Serial No.", value: `Form RG-2 · ${COMPANY_INFO.trademark.certificateNo}` },
+                { label: "Journal No.", value: COMPANY_INFO.trademark.journalNo },
+                { label: "Registration Date", value: COMPANY_INFO.trademark.registeredDate },
+                { label: "Sealed Date", value: COMPANY_INFO.trademark.sealedDate },
+              ].map((entry) => (
+                <div
+                  key={entry.label}
+                  className="rounded-sm border border-border/25 bg-background/60 px-4 py-3"
+                >
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4D9EFF]">
+                    {entry.label}
+                  </dt>
+                  <dd className="mt-1 font-medium text-white">{entry.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-4 rounded-sm border border-border/25 bg-background/60 p-4 space-y-2 text-xs leading-relaxed">
+              <p>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4D9EFF] block">
+                  Registered Proprietor
+                </span>
+                <span className="text-white/95">{COMPANY_INFO.trademark.proprietor}</span>
+              </p>
+              <p>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4D9EFF] block">
+                  Registered Scope ({COMPANY_INFO.trademark.classNo})
+                </span>
+                <span className="text-white/95">{COMPANY_INFO.trademark.scope}</span>
+              </p>
+              <p className="text-[11px] text-muted-foreground">
+                Validity: {COMPANY_INFO.trademark.validity}
+              </p>
+            </div>
+          </div>
+
+          {/* Right Static Official Certificate Preview */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="w-full max-w-[380px] overflow-hidden rounded-sm border border-border/35 bg-white p-2.5 shadow-2xl">
+              <img
+                src={ASSETS.trademarkCert}
+                alt="Government of India Trade Marks Registry Certificate of Registration for SYNTHLECTUAL No. 6863072"
+                loading="lazy"
+                className="w-full h-auto object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 7: Bottom Closing Band — "Our team is constantly growing" + Vision/Values + Pill CTA */}
       <section
         aria-label="Our Vision, Values & Partnership"
-        className="relative overflow-hidden bg-accent py-16 md:py-24 border-t border-border/20"
+        className="relative overflow-hidden bg-accent site-light-texture py-16 md:py-24 border-t border-border/20"
       >
         <div className="mx-auto max-w-6xl px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Framed Image with Geometric Theme Accents */}

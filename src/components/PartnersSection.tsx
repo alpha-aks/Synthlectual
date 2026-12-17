@@ -106,7 +106,7 @@ export function PartnersSection({ onNavigate }: PartnersSectionProps) {
     <section
       id="clients"
       aria-labelledby="ptn-h"
-      className="overflow-hidden bg-primary pt-16 pb-28 text-primary-foreground"
+      className="overflow-hidden bg-primary site-light-texture pt-16 pb-28 text-primary-foreground"
     >
       <div className="px-6 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
